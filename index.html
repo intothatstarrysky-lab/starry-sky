@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starry Sky — Tracker</title>
+<meta name="theme-color" content="#11001c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Starry Sky">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="hexvyn_favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette: 3a015c · 32004f · 220135 · 190028 · 11001c */
+    --bg:#11001c;
+    --deep:#3a015c;       /* brightest palette purple — primary accent */
+    --indigo:#7a2bb8;     /* writing — lifted for contrast */
+    --sky:#a86ad6;        /* reading — lighter tint */
+    --violet:#c9a2e8;     /* fitness — palest tint */
+    --bg2:#190028;
+    --surface:#220135;
+    --surface-2:#32004f;
+    --line:#4a1a6e;
+    --text:#f1e8fa;
+    --muted:#a68cc0;
+    --radius:16px;
+    --shadow:0 8px 28px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(1200px 520px at 12% -8%, rgba(122,43,184,.14), transparent 60%),
+      radial-gradient(1000px 520px at 92% -4%, rgba(58,1,92,.35), transparent 58%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.5;
+    padding-bottom:40px;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px;}
+
+  header{
+    position:relative;overflow:hidden;
+    padding:calc(env(safe-area-inset-top,0px) + 22px) 16px 18px;
+    border-bottom:1px solid var(--line);
+  }
+  header .aurora{
+    position:absolute;inset:0;z-index:0;opacity:.55;pointer-events:none;
+    background:linear-gradient(110deg,rgba(122,43,184,.20),rgba(50,0,79,.30) 40%,rgba(58,1,92,.35));
+    filter:blur(2px);
+  }
+  header .stars{position:absolute;inset:0;z-index:0;pointer-events:none;}
+  header .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;}
+  .hdr-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;max-width:520px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .spark{font-size:18px;color:var(--sky);filter:drop-shadow(0 0 6px rgba(168,106,214,.6));}
+  .brand h1{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0;letter-spacing:.2px;}
+  .brand .sub{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:1px;}
+  .hdr-date{font-size:12px;color:var(--muted);text-align:right;line-height:1.3;}
+
+  main{padding-top:18px;}
+  h2.page{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:2px 0 2px;}
+  .page-note{color:var(--muted);font-size:13px;margin:0 0 16px;}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow);}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+  .sec-title{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;}
+  .sec-meta{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;}
+
+  label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px;letter-spacing:.02em;}
+  input,select{
+    width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);
+    border-radius:11px;padding:11px 12px;font-size:15px;font-family:inherit;outline:none;
+  }
+  input:focus,select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(168,106,214,.18);}
+  .field{margin-bottom:12px;}
+
+  button{cursor:pointer;font-family:inherit;}
+  .btn{background:var(--indigo);color:#fff;border:none;border-radius:11px;padding:11px 15px;font-weight:600;font-size:14px;}
+  .btn:active{transform:translateY(1px);}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);}
+  .btn.sm{padding:7px 11px;font-size:13px;border-radius:9px;}
+  .btn.block{width:100%;}
+  .btn.sky{background:var(--sky);color:#190028;}
+  .btn.violet{background:var(--violet);color:#190028;}
+  .iconbtn{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:9px;width:34px;height:34px;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .row{display:flex;gap:10px;}
+  .row > *{flex:1;min-width:0;}
+
+  .prog{height:9px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin:9px 0 5px;}
+  .prog > i{display:block;height:100%;border-radius:6px;transition:width .4s ease;}
+  .prog-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);}
+  .big{font-family:'Fraunces',serif;font-weight:600;line-height:1;}
+  .pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--bg2);letter-spacing:.02em;}
+  .pill.s-Submitted{color:var(--sky);border-color:rgba(168,106,214,.5);}
+  .pill.s-Accepted{color:var(--violet);border-color:rgba(201,162,232,.55);}
+  .pill.s-Declined,.pill.s-Withdrawn{color:var(--muted);}
+  .muted{color:var(--muted);}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:14px 6px;border:1px dashed var(--line);border-radius:12px;}
+  hr.div{border:none;border-top:1px solid var(--line);margin:14px 0;}
+
+  /* checklist blocks */
+  .block{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:10px 12px;margin-bottom:8px;}
+  .block .check{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;background:transparent;transition:.15s;}
+  .block.done .check{background:currentColor;border-color:currentColor;color:#190028;}
+  .block.done .b-label{text-decoration:line-through;opacity:.6;}
+  .b-body{flex:1;min-width:0;}
+  .b-label{font-size:14px;font-weight:500;}
+  .cat-fitness{border-left-color:var(--violet);} .cat-fitness .check{color:var(--violet);}
+
+  .session-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:12px;margin-bottom:8px;flex-wrap:wrap;}
+  .session-row .s-count{font-family:'Fraunces',serif;font-weight:600;font-size:28px;min-width:36px;text-align:center;}
+  .session-row .s-body{flex:1;min-width:120px;}
+  .session-row .s-label{font-size:14px;font-weight:600;}
+  .session-row .s-sub{font-size:11px;color:var(--muted);}
+  .s-writing{border-left-color:var(--indigo);} .s-writing .s-count{color:var(--indigo);filter:brightness(1.25);}
+  .s-reading{border-left-color:var(--sky);} .s-reading .s-count{color:var(--sky);}
+  .target-line{width:100%;margin-top:2px;}
+  .target-line .prog{margin:4px 0 3px;height:6px;}
+  .target-line .prog-label{font-size:11px;}
+
+  .session-log{margin-top:2px;}
+  .log-entry{display:flex;align-items:flex-start;gap:8px;padding:8px 2px;border-bottom:1px dashed var(--line);font-size:13px;}
+  .log-entry:last-child{border-bottom:none;}
+  .log-entry .le-dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:6px;}
+  .log-entry .le-body{flex:1;min-width:0;}
+  .log-entry .le-meta{font-size:11px;color:var(--muted);}
+  .log-entry .le-x{background:none;border:none;color:var(--muted);font-size:15px;padding:0 4px;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:2px 0 12px;}
+  .legend span{display:flex;align-items:center;gap:6px;}
+
+  .list-item{display:flex;align-items:flex-start;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);}
+  .list-item:last-child{border-bottom:none;}
+  .li-body{flex:1;min-width:0;}
+  .li-title{font-weight:600;font-size:15px;}
+  .li-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+
+  /* streak + trend */
+  .metrics{display:flex;gap:20px;flex-wrap:wrap;margin:4px 0 6px;}
+  .metric .m-val{font-family:'Fraunces',serif;font-size:26px;font-weight:600;line-height:1;}
+  .metric .m-lbl{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:4px;}
+  .chart-box{margin:10px 0 2px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 10px 6px;}
+  .chart-box svg{width:100%;height:auto;display:block;}
+
+  .nudge{background:var(--surface-2);border:1px solid var(--sky);border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:14px;display:none;align-items:center;gap:10px;}
+  .nudge.show{display:flex;}
+  .nudge .n-body{flex:1;}
+
+  footer{text-align:center;color:var(--muted);font-size:11px;margin:18px 0 8px;}
+  .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:40;box-shadow:var(--shadow);}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="aurora"></div>
+  <div class="stars" id="stars"></div>
+  <div class="hdr-row">
+    <div class="brand">
+      <span class="spark">✦</span>
+      <div>
+        <h1>Starry Sky</h1>
+        <div class="sub">writing · reading · body</div>
+      </div>
+    </div>
+    <div class="hdr-date" id="hdr-date"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="nudge" id="backup-nudge">
+      <div class="n-body">✦ It's been a while since your last backup. Your history lives only on this device.</div>
+      <button class="btn sky sm" onclick="exportBackup()">Back up now</button>
+    </div>
+
+    <h2 class="page">This week</h2>
+    <p class="page-note">No fixed days — do things when the day allows. Everything resets each Monday, and the week gets archived below.</p>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--indigo)"></span>Writing</span>
+      <span><span class="dot" style="background:var(--sky)"></span>Reading</span>
+      <span><span class="dot" style="background:var(--violet)"></span>Fitness</span>
+    </div>
+
+    <!-- flexible sessions -->
+    <div class="session-row s-writing">
+      <span class="s-count" id="write-count">0</span>
+      <div class="s-body">
+        <div class="s-label">Writing sessions</div>
+        <div class="s-sub">any session counts — log it when it happens</div>
+      </div>
+      <button class="btn sm" onclick="openLog('writing')">+ Wrote</button>
+      <div class="target-line" id="write-target"></div>
+    </div>
+
+    <div class="session-row s-reading">
+      <span class="s-count" id="read-count">0</span>
+      <div class="s-body">
+        <div class="s-label">Reading sessions</div>
+        <div class="s-sub">a few good pages still moves the needle</div>
+      </div>
+      <button class="btn sky sm" onclick="openLog('reading')">+ Read</button>
+      <div class="target-line" id="read-target"></div>
+    </div>
+
+    <div class="card" id="log-card" style="display:none">
+      <div class="sec-head"><div class="sec-title" id="log-title">Log a session</div></div>
+      <div class="field"><label for="log-note">What did you work on? (optional)</label>
+        <input id="log-note" placeholder="e.g. drafted Rough Cut scene 4"></div>
+      <div class="row">
+        <button class="btn" id="log-save" onclick="saveLog()">Log it</button>
+        <button class="btn ghost" onclick="closeLog()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- this week's session notes -->
+    <div class="card" id="week-log-card" style="display:none">
+      <div class="sec-head"><div class="sec-title"><span class="dot" style="background:var(--indigo)"></span>This week's sessions</div></div>
+      <div class="session-log" id="week-log"></div>
+    </div>
+
+    <!-- weekly targets -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="dot" style="background:var(--sky)"></span>Weekly targets</div>
+        <div class="sec-meta">a shape, not a quota</div>
+      </div>
+      <div class="row">
+        <div><label for="tg-write">Writing sessions</label><input id="tg-write" type="number" inputmode="numeric" min="0" placeholder="e.g. 4"></div>
+        <div><label for="tg-read">Reading sessions</label><input id="tg-read" type="number" inputmode="numeric" min="0" placeholder="e.g. 3"></div>
+      </div>
+      <button class="btn ghost block sm" style="margin-top:10px" onclick="saveTargets()">Save targets</button>
+    </div>
+
+    <!-- 7-workout checklist -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="dot" style="background:var(--violet)"></span>Workouts</div>
+        <div class="sec-meta" id="fit-count">0 / 7</div>
+      </div>
+      <p class="muted" style="font-size:12px;margin:0 0 10px">Seven for the week, in any order, on any days.</p>
+      <div id="fitness-list"></div>
+    </div>
+
+    <button class="btn ghost block sm" onclick="resetWeek()">Reset this week</button>
+
+    <!-- submissions -->
+    <div class="card" style="margin-top:14px">
+      <div class="sec-head">
+        <div class="sec-title"><span class="dot" style="background:var(--indigo)"></span>Submissions</div>
+        <div class="sec-meta" id="subs-out"></div>
+      </div>
+      <div class="field"><label for="sb-story">Story</label><input id="sb-story" placeholder="Story title"></div>
+      <div class="row field">
+        <div><label for="sb-market">Market</label><input id="sb-market" placeholder="Where it's going"></div>
+        <div><label for="sb-date">Date sent</label><input id="sb-date" type="date"></div>
+      </div>
+      <button class="btn block sm" onclick="addSub()">Add submission</button>
+      <div id="subs-list" style="margin-top:8px"></div>
+    </div>
+
+    <!-- momentum -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="dot" style="background:var(--sky)"></span>Momentum</div>
+        <div class="sec-meta">trend, not a verdict</div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="m-val" id="streak-write" style="color:var(--indigo);filter:brightness(1.3)">0</div><div class="m-lbl">writing streak (wks)</div></div>
+        <div class="metric"><div class="m-val" id="streak-read" style="color:var(--sky)">0</div><div class="m-lbl">reading streak (wks)</div></div>
+      </div>
+      <div class="chart-box"><svg id="trend-chart" viewBox="0 0 300 100" preserveAspectRatio="none"></svg></div>
+      <p class="muted" style="font-size:11px;margin:8px 0 0">Sessions per week, most recent on the right. A streak = weeks in a row with at least one session.</p>
+    </div>
+
+    <!-- archive -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="dot" style="background:var(--sky)"></span>Past weeks</div>
+        <div class="sec-meta" id="history-summary"></div>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+    <!-- backup -->
+    <div class="card">
+      <div class="sec-head"><div class="sec-title"><span class="dot" style="background:var(--deep);filter:brightness(1.9)"></span>Back up &amp; restore</div><div class="sec-meta" id="last-backup"></div></div>
+      <p class="muted" style="font-size:12px;margin:0 0 11px">Saves your full history — every week, session note, and submission — to one file. Send it to Google Drive and it's safe even if you switch phones.</p>
+      <div class="row">
+        <button class="btn sky" onclick="exportBackup()">Back up</button>
+        <button class="btn ghost" onclick="document.getElementById('import-file').click()">Restore</button>
+      </div>
+      <input id="import-file" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(event)">
+    </div>
+
+    <footer>Saved on this device · ✦ keep going</footer>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================ STATE ============================ */
+const KEY = 'starrysky_tracker_v5';
+const LEGACY = ['starrysky_tracker_v4'];
+const SUB_STATUSES = ['Submitted','Accepted','Declined','Withdrawn'];
+
+const WORKOUTS = [
+  {id:'fit-1', label:'Strength training'},
+  {id:'fit-2', label:'Cardio'},
+  {id:'fit-3', label:'Strength training'},
+  {id:'fit-4', label:'Cardio'},
+  {id:'fit-5', label:'Mobility / walk'},
+  {id:'fit-6', label:'Cardio'},
+  {id:'fit-7', label:'Gentle walk / yoga'},
+];
+
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function weekKey(){
+  const d=new Date(); const day=(d.getDay()+6)%7; // 0=Mon
+  d.setDate(d.getDate()-day); d.setHours(0,0,0,0);
+  return d.toISOString().slice(0,10);
+}
+function blankWeek(){ return { workouts:{}, sessions:[] }; }
+
+function load(){
+  let s=null;
+  try{ const r=localStorage.getItem(KEY); if(r) s=JSON.parse(r); }catch(e){}
+  if(!s){
+    for(const k of LEGACY){
+      try{
+        const r=localStorage.getItem(k); if(!r) continue;
+        const old=JSON.parse(r);
+        if(old && old.weeks){ s=migrateV4(old); break; }
+      }catch(e){}
+    }
+  }
+  if(!s) s={weeks:{}, subs:[], targets:{writing:0,reading:0}, lastBackup:''};
+  return normalize(s);
+}
+function migrateV4(old){
+  const s={weeks:{}, subs:[], targets:{writing:0,reading:0}, lastBackup:''};
+  Object.keys(old.weeks).forEach(k=>{
+    const ow=old.weeks[k]; const w=blankWeek();
+    w.workouts=ow.workouts||{};
+    for(let i=0;i<(ow.writing||0);i++) w.sessions.push({id:uid(),date:k,kind:'writing',note:''});
+    for(let i=0;i<(ow.reading||0);i++) w.sessions.push({id:uid(),date:k,kind:'reading',note:''});
+    s.weeks[k]=w;
+  });
+  return s;
+}
+function normalize(s){
+  if(typeof s.weeks!=='object'||!s.weeks) s.weeks={};
+  Object.keys(s.weeks).forEach(k=>{
+    const w=s.weeks[k];
+    if(typeof w.workouts!=='object'||!w.workouts) w.workouts={};
+    if(!Array.isArray(w.sessions)){
+      // v4-shaped week inside a restored backup
+      const sess=[];
+      for(let i=0;i<(w.writing||0);i++) sess.push({id:uid(),date:k,kind:'writing',note:''});
+      for(let i=0;i<(w.reading||0);i++) sess.push({id:uid(),date:k,kind:'reading',note:''});
+      w.sessions=sess;
+    }
+    delete w.writing; delete w.reading;
+  });
+  if(!Array.isArray(s.subs)) s.subs=[];
+  if(typeof s.targets!=='object'||!s.targets) s.targets={writing:0,reading:0};
+  if(typeof s.targets.writing!=='number') s.targets.writing=0;
+  if(typeof s.targets.reading!=='number') s.targets.reading=0;
+  if(typeof s.lastBackup!=='string') s.lastBackup='';
+  return s;
+}
+let state = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function thisWeek(){
+  const k=weekKey();
+  if(!state.weeks[k]) state.weeks[k]=blankWeek();
+  return state.weeks[k];
+}
+function countKind(w,kind){ return w.sessions.filter(s=>s.kind===kind).length; }
+
+/* ============================ SESSIONS ============================ */
+let logKind='writing';
+function openLog(kind){
+  logKind=kind;
+  document.getElementById('log-title').textContent = kind==='writing' ? 'Log a writing session' : 'Log a reading session';
+  document.getElementById('log-note').placeholder = kind==='writing' ? 'e.g. drafted Rough Cut scene 4' : 'e.g. two chapters of the Le Guin';
+  const save=document.getElementById('log-save');
+  save.className = kind==='writing' ? 'btn' : 'btn sky';
+  document.getElementById('log-card').style.display='block';
+  document.getElementById('log-note').focus();
+}
+function closeLog(){
+  document.getElementById('log-card').style.display='none';
+  document.getElementById('log-note').value='';
+}
+function saveLog(){
+  const note=document.getElementById('log-note').value.trim();
+  thisWeek().sessions.push({ id:uid(), date:todayISO(), kind:logKind, note });
+  closeLog(); save(); render();
+  toast(logKind==='writing'?'Writing session logged. ✦':'Reading session logged. ✦');
+}
+function delSession(id){
+  const w=thisWeek();
+  w.sessions=w.sessions.filter(s=>s.id!==id);
+  save(); render();
+}
+
+/* ============================ WORKOUTS / WEEK ============================ */
+function toggleWorkout(id){
+  const w=thisWeek();
+  w.workouts[id]=!w.workouts[id];
+  if(!w.workouts[id]) delete w.workouts[id];
+  save(); render();
+}
+function resetWeek(){
+  if(!confirm('Clear this week\u2019s checks and sessions?')) return;
+  state.weeks[weekKey()]=blankWeek();
+  save(); render(); toast('Week cleared — fresh start.');
+}
+
+/* ============================ TARGETS ============================ */
+function saveTargets(){
+  state.targets.writing=Math.max(0,parseInt(document.getElementById('tg-write').value,10)||0);
+  state.targets.reading=Math.max(0,parseInt(document.getElementById('tg-read').value,10)||0);
+  save(); render(); toast('Targets saved.');
+}
+function targetHTML(done,goal,color){
+  if(!goal) return '';
+  const pct=Math.min(100,Math.round(done/goal*100));
+  return `<div class="prog"><i style="background:${color};width:${pct}%"></i></div>
+    <div class="prog-label"><span>${done} of ${goal} this week</span><span>${done>=goal?'✦ met':''}</span></div>`;
+}
+
+/* ============================ SUBMISSIONS ============================ */
+function addSub(){
+  const story=document.getElementById('sb-story').value.trim();
+  const market=document.getElementById('sb-market').value.trim();
+  if(!story||!market){ toast('Add a story and a market.'); return; }
+  state.subs.push({ id:uid(), story, market, date:document.getElementById('sb-date').value||todayISO(), status:'Submitted' });
+  ['sb-story','sb-market','sb-date'].forEach(i=>document.getElementById(i).value='');
+  save(); renderSubs(); toast('Submission tracked — good luck out there. ✦');
+}
+function cycleSub(id){
+  const s=state.subs.find(x=>x.id===id); if(!s) return;
+  s.status=SUB_STATUSES[(SUB_STATUSES.indexOf(s.status)+1)%SUB_STATUSES.length];
+  save(); renderSubs();
+}
+function delSub(id){ state.subs=state.subs.filter(s=>s.id!==id); save(); renderSubs(); }
+function daysOut(iso){
+  if(!iso) return 0;
+  return Math.max(0,Math.round((new Date(todayISO())-new Date(iso))/86400000));
+}
+function renderSubs(){
+  const open=state.subs.filter(s=>s.status==='Submitted').length;
+  document.getElementById('subs-out').textContent = open?`${open} out`:'';
+  let h='';
+  if(!state.subs.length) h='<div class="empty">Nothing out yet. When a story goes to a market, log it here so it doesn\u2019t die in a drawer.</div>';
+  [...state.subs].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).forEach(s=>{
+    const d=daysOut(s.date);
+    h+=`<div class="list-item"><div class="li-body">
+      <div class="li-title">${esc(s.story)}</div>
+      <div class="li-sub">${esc(s.market)} · sent ${s.date||'—'}${s.status==='Submitted'?` · <span style="color:var(--sky)">${d} day${d!==1?'s':''} out</span>`:''}</div>
+    </div>
+    <span class="pill s-${s.status}" onclick="cycleSub('${s.id}')" style="cursor:pointer;margin-top:2px">${s.status}</span>
+    <button class="iconbtn" onclick="delSub('${s.id}')">×</button></div>`;
+  });
+  document.getElementById('subs-list').innerHTML=h;
+}
+
+/* ============================ MOMENTUM ============================ */
+function sortedWeekKeys(){ return Object.keys(state.weeks).sort(); }
+function streak(kind){
+  // consecutive weeks ending at the current week with ≥1 session
+  const keys=sortedWeekKeys(); if(!keys.length) return 0;
+  const cur=weekKey();
+  let n=0;
+  // walk backwards week by week from the current week
+  let d=new Date(cur+'T00:00:00');
+  while(true){
+    const k=d.toISOString().slice(0,10);
+    const w=state.weeks[k];
+    const has=w && countKind(w,kind)>0;
+    if(has) n++;
+    else if(k!==cur) break;      // current week can be 0 without breaking last week's streak
+    else { /* current week empty: streak continues from prior weeks */ }
+    if(!w && k!==cur) break;
+    d.setDate(d.getDate()-7);
+    if(n>520) break;
+  }
+  return n;
+}
+function renderMomentum(){
+  document.getElementById('streak-write').textContent=streak('writing');
+  document.getElementById('streak-read').textContent=streak('reading');
+
+  const keys=sortedWeekKeys().slice(-12);
+  const svg=document.getElementById('trend-chart');
+  const W=300,H=100,pad=8,bw=Math.max(6,(W-2*pad)/Math.max(1,keys.length)-6);
+  if(keys.length<2){
+    svg.innerHTML=`<text x="${W/2}" y="${H/2+4}" text-anchor="middle" fill="#a68cc0" font-size="11" font-family="Inter">Log a couple of weeks to see the trend here.</text>`;
+    return;
+  }
+  const maxV=Math.max(1,...keys.map(k=>{
+    const w=state.weeks[k]; return countKind(w,'writing')+countKind(w,'reading');
+  }));
+  let bars='';
+  keys.forEach((k,i)=>{
+    const w=state.weeks[k];
+    const wr=countKind(w,'writing'), rd=countKind(w,'reading');
+    const x=pad+i*((W-2*pad)/keys.length)+3;
+    const hW=(H-2*pad)*(wr/maxV), hR=(H-2*pad)*(rd/maxV);
+    const yR=H-pad-hR, yW=yR-hW;
+    bars+=`<rect x="${x.toFixed(1)}" y="${yR.toFixed(1)}" width="${bw.toFixed(1)}" height="${hR.toFixed(1)}" rx="2" fill="#a86ad6"/>`;
+    bars+=`<rect x="${x.toFixed(1)}" y="${yW.toFixed(1)}" width="${bw.toFixed(1)}" height="${hW.toFixed(1)}" rx="2" fill="#7a2bb8"/>`;
+  });
+  svg.innerHTML=bars;
+}
+
+/* ============================ RENDER ============================ */
+function render(){
+  const w=thisWeek();
+  const wr=countKind(w,'writing'), rd=countKind(w,'reading');
+  document.getElementById('write-count').textContent=wr;
+  document.getElementById('read-count').textContent=rd;
+  document.getElementById('write-target').innerHTML=targetHTML(wr,state.targets.writing,'var(--indigo)');
+  document.getElementById('read-target').innerHTML=targetHTML(rd,state.targets.reading,'var(--sky)');
+  document.getElementById('tg-write').value=state.targets.writing||'';
+  document.getElementById('tg-read').value=state.targets.reading||'';
+
+  // week session log
+  const logCard=document.getElementById('week-log-card');
+  if(w.sessions.length){
+    logCard.style.display='block';
+    let h='';
+    [...w.sessions].reverse().forEach(s=>{
+      const color=s.kind==='writing'?'var(--indigo)':'var(--sky)';
+      h+=`<div class="log-entry"><span class="le-dot" style="background:${color}"></span>
+        <div class="le-body"><div class="le-meta">${s.kind} · ${s.date}</div>${s.note?`<div>${esc(s.note)}</div>`:''}</div>
+        <button class="le-x" onclick="delSession('${s.id}')">×</button></div>`;
+    });
+    document.getElementById('week-log').innerHTML=h;
+  } else logCard.style.display='none';
+
+  // workouts
+  let done=0, html='';
+  WORKOUTS.forEach(b=>{
+    const ck=!!w.workouts[b.id]; if(ck) done++;
+    html+=`<div class="block cat-fitness${ck?' done':''}" onclick="toggleWorkout('${b.id}')">
+      <span class="check">✓</span>
+      <div class="b-body"><div class="b-label">${b.label}</div></div></div>`;
+  });
+  document.getElementById('fitness-list').innerHTML=html;
+  document.getElementById('fit-count').textContent=`${done} / 7`;
+
+  renderSubs(); renderMomentum(); renderHistory(); renderBackupMeta();
+}
+
+function weekLabel(iso){
+  const d=new Date(iso+'T00:00:00');
+  return 'Week of '+d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+}
+function renderHistory(){
+  const cur=weekKey();
+  const past=Object.keys(state.weeks).filter(k=>k!==cur).sort().reverse();
+  document.getElementById('history-summary').textContent =
+    past.length ? `${past.length} week${past.length!==1?'s':''} archived` : '';
+
+  if(!past.length){
+    document.getElementById('history-list').innerHTML='<div class="empty">When Monday rolls over, this week lands here — quiet weeks included.</div>';
+    return;
+  }
+  let html='';
+  past.forEach(k=>{
+    const w=state.weeks[k];
+    const f=Object.values(w.workouts).filter(Boolean).length;
+    const wr=countKind(w,'writing'), rd=countKind(w,'reading');
+    const pct=Math.round(f/7*100);
+    const notes=w.sessions.filter(s=>s.note).map(s=>`<div class="le-meta" style="margin-top:3px">· ${esc(s.note)}</div>`).join('');
+    html+=`<div style="padding:11px 2px;border-bottom:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-weight:600;font-size:14px">${weekLabel(k)}</span>
+        <span class="muted" style="font-size:12px">${f}/7 workouts</span>
+      </div>
+      <div class="prog" style="margin:7px 0 6px;height:7px"><i style="background:var(--violet);width:${pct}%"></i></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="pill">✎ ${wr} writing</span>
+        <span class="pill">❧ ${rd} reading</span>
+        <span class="pill">❤ ${f} workouts</span>
+      </div>
+      ${notes?`<div style="margin-top:6px;font-size:12px;color:var(--muted)">${notes}</div>`:''}
+    </div>`;
+  });
+  document.getElementById('history-list').innerHTML=html;
+}
+
+/* ============================ BACKUP ============================ */
+function renderBackupMeta(){
+  const el=document.getElementById('last-backup');
+  el.textContent = state.lastBackup ? 'last: '+state.lastBackup : 'never backed up';
+  const nudge=document.getElementById('backup-nudge');
+  const hasData = Object.keys(state.weeks).length>1 || state.subs.length>0;
+  const stale = !state.lastBackup || daysOut(state.lastBackup)>30;
+  nudge.classList.toggle('show', hasData && stale);
+}
+function downloadBlob(blob, fname){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=fname; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+}
+function exportBackup(){
+  state.lastBackup=todayISO(); save();
+  const fname='starry-backup-'+todayISO()+'.json';
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  try{
+    const file=new File([blob],fname,{type:'application/json'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:'Starry Sky backup'})
+        .then(()=>{ toast('Backup shared — pick Drive to keep it.'); render(); })
+        .catch(()=>{ downloadBlob(blob,fname); toast('Backup saved to Downloads.'); render(); });
+      return;
+    }
+  }catch(e){}
+  downloadBlob(blob,fname);
+  toast('Backup saved — move it to Drive to keep it safe.');
+  render();
+}
+function importBackup(ev){
+  const f=ev.target.files&&ev.target.files[0];
+  if(!f) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const obj=JSON.parse(reader.result);
+      if(!obj || typeof obj!=='object' || !('weeks' in obj)) throw new Error('shape');
+      if(!confirm('Restore from this backup? It replaces everything currently in the app.')){ ev.target.value=''; return; }
+      state=normalize(obj); save(); render();
+      toast('Restored from backup. ✦');
+    }catch(e){
+      toast("That file doesn't look like a Starry Sky backup.");
+    }
+    ev.target.value='';
+  };
+  reader.readAsText(f);
+}
+
+/* ============================ MISC ============================ */
+let toastT;
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1900); }
+
+function buildStars(){
+  const box=document.getElementById('stars'); let h='';
+  for(let i=0;i<22;i++){ h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${(.25+Math.random()*.5).toFixed(2)}"></i>`; }
+  box.innerHTML=h;
+}
+function setDate(){
+  const d=new Date();
+  document.getElementById('hdr-date').innerHTML=d.toLocaleDateString(undefined,{weekday:'long'})+'<br>'+d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+}
+
+buildStars(); setDate(); render();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script>
+</body>
+</html>
