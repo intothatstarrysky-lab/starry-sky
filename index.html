@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grimoire">
+<meta name="theme-color" content="#170B2E">
+<title>A Horrorbound Heart — Orbital Grimoire</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<!-- ╔═══════════════════════════════════════════════════════════════════╗
+     ║  A HORRORBOUND HEART — THE ORBITAL GRIMOIRE  ·  v4                ║
+     ║  Station Hexvyn · sheet · spellbook · studies · logbook           ║
+     ╠═══════════════════════════════════════════════════════════════════╣
+     ║  Replaces your previous index.html. All progress carries over     ║
+     ║  automatically (same storage key) — nothing is lost.              ║
+     ║                                                                   ║
+     ║  What changed in v4: the days are back. The checklist is a        ║
+     ║  Sun–Sat weekly template again, now carrying Meditation,           ║
+     ║  Community Ops, and Cross-Functional blocks too. Everything       ║
+     ║  else — cool cyan instead of lemon, the blockier type, the        ║
+     ║  meditation log, domain-tagged professional wins, the             ║
+     ║  Development Scale meter — is unchanged.                          ║
+     ║                                                                   ║
+     ║  Search (Ctrl/Cmd+F) for the numbered HOW TO boxes:               ║
+     ║                                                                   ║
+     ║    HOW TO 1  — change the colors                                  ║
+     ║    HOW TO 2  — change the fonts                                   ║
+     ║    HOW TO 3  — swap the portrait image + image sizing             ║
+     ║    HOW TO 4  — edit the weekly schedule                           ║
+     ║    HOW TO 5  — change your goals                                  ║
+     ║    HOW TO 6  — tweak the XP / level formula                       ║
+     ║    HOW TO 7  — edit spells or write new ones                      ║
+     ║    HOW TO 8  — moon phases + the unicode sigil menu               ║
+     ║    HOW TO 9  — edit the vibe words for book ratings               ║
+     ║    HOW TO 10 — tune the Madness meter                             ║
+     ║    HOW TO 11 — the gradient quote box                             ║
+     ║    HOW TO 12 — domains for professional wins + development scale  ║
+     ║    HOW TO 13 — add data by hand                                   ║
+     ║    HOW TO 14 — back up + restore                                  ║
+     ║                                                                   ║
+     ║  GOLDEN RULES                                                     ║
+     ║  1. Edit one thing → save → refresh → confirm it worked.          ║
+     ║  2. Commas after every { } in a list except the last one.         ║
+     ║  3. Page goes blank? Undo (Ctrl/Cmd+Z), save again.               ║
+     ║  4. Data lives in the BROWSER, not this file — editing the        ║
+     ║     file never deletes progress.                                  ║
+     ╚═══════════════════════════════════════════════════════════════════╝ -->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+  /* ┌─────────────────────────────────────────────────────────────┐
+     │ HOW TO 1 — CHANGE THE COLORS                                │
+     │ Base purples (--cobalt, --egyptian, --heading, --juicy)     │
+     │ are your original swatch hexes, untouched.                  │
+     │   • --code (coding) reads cool reactor cyan — no more lemon.│
+     │   • --meditate, --community, --crossfn are the three new    │
+     │     domain colors.                                          │
+     │   • --ember is the ONE warm exception in the whole page —   │
+     │     reserved only for the moon-phase chip in the header,    │
+     │     echoing the blood moon in your reference image.         │
+     └─────────────────────────────────────────────────────────────┘ */
+  :root {
+    --bg:       #170B2E;                     /* derived: deep violet station void */
+    --card:     #221240;                     /* derived: panel purple-dark */
+    --card2:    #2C1850;                     /* derived: raised elements */
+    --cobalt:   #392989;                     /* cosmic cobalt (your swatch) */
+    --egyptian: #5F278B;                     /* egyptian purple (your swatch) */
+    --heading:  #985DC7;                     /* original purple (your swatch) — headers + links */
+    --juicy:    #D431A1;                     /* juicy purple (your swatch) — highlights, ratings */
+    --ember:    #F0793A;                     /* the ONE warm exception — moon chip only */
+    --border:   rgba(57, 41, 137, 0.55);
+    --text:     #EDE6FA;
+    --muted:    #9B8CC4;
+
+    /* schedule / domain stripe colors — every block type gets its own hue */
+    --novel:    #985DC7;   --story:     #D431A1;
+    --tarot:    #7A3BB5;   --fitness:   #6B5BD6;
+    --code:     #4FD1E8;   /* reactor cyan — was lemon */
+    --art:      #58FF33;   /* reactor green — creation/destruction */
+    --meditate: #6FA8DC;   /* stillness — soft sky blue */
+    --community:#2FB8A6;   /* community ops — teal */
+    --crossfn:  #5B7FE0;   /* cross-functional — indigo blue */
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* ┌─────────────────────────────────────────────────────────────┐
+     │ HOW TO 2 — CHANGE THE FONTS                                 │
+     │ Orbitron (headers) + Space Grotesk (body) + Space Mono      │
+     │ (flavor/readout text). Gothic blackletter title untouched.  │
+     └─────────────────────────────────────────────────────────────┘ */
+  :root {
+    --font-title:  'UnifrakturMaguntia', cursive;
+    --font-head:   'Orbitron', sans-serif;
+    --font-body:   'Space Grotesk', sans-serif;
+    --font-flavor: 'Space Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+  }
+
+  #starfield { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star { position: absolute; border-radius: 50%; animation: twinkle var(--d,4s) ease-in-out infinite var(--dl,0s); }
+  @keyframes twinkle { 0%,100%{opacity:0.05} 50%{opacity:var(--o,0.5)} }
+  @media (prefers-reduced-motion: reduce) { .star { animation: none; opacity: 0.2; } }
+
+  .app { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+
+  .header {
+    padding: calc(var(--safe-top) + 14px) 16px 10px;
+    text-align: center; border-bottom: 1px solid var(--border);
+    background: var(--bg); position: sticky; top: 0; z-index: 10;
+  }
+  .status-band { font-family: var(--font-flavor); font-size: 10px; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 4px; }
+  .site-name { font-family: var(--font-title); font-size: 25px; color: var(--heading); line-height: 1.1; }
+  .header-readout {
+    font-family: var(--font-flavor); font-size: 10px; color: var(--muted);
+    letter-spacing: 0.08em; margin-top: 4px;
+    display: flex; justify-content: center; gap: 10px; align-items: center;
+  }
+  .moon-chip {
+    background: radial-gradient(circle at 35% 30%, var(--ember), var(--juicy) 62%, var(--card2) 100%);
+    border: 1px solid rgba(240,121,58,0.5);
+    box-shadow: 0 0 10px rgba(224,41,156,0.4);
+    border-radius: 20px; padding: 2px 10px; cursor: pointer;
+    font-size: 13px; line-height: 1.4;
+  }
+
+  .main { padding: 14px 14px calc(var(--safe-bottom) + 86px); }
+
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .panel-h {
+    font-family: var(--font-head); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--heading);
+    border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  }
+  .panel-h .sigil { color: var(--juicy); margin-right: 4px; }
+  .panel-h .count { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); letter-spacing: 0; text-transform: none; }
+  .flavor { font-family: var(--font-flavor); font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+  .quote-box {
+    border-radius: 10px; padding: 1px; margin-bottom: 12px;
+    background: linear-gradient(120deg, var(--juicy), var(--art));
+  }
+  .quote-inner { background: var(--bg); border-radius: 9px; padding: 16px 14px; text-align: center; }
+  .quote-text {
+    font-family: var(--font-head); font-size: 14px; font-weight: 700;
+    letter-spacing: 0.02em; line-height: 1.6;
+    background: linear-gradient(100deg, var(--juicy), var(--art));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .quote-edit { margin-top: 8px; }
+
+  .sheet-top { display: flex; gap: 14px; align-items: flex-start; }
+
+  .portrait {
+    width: 92px; aspect-ratio: 3 / 4;
+    border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden; flex-shrink: 0; background: var(--card2);
+  }
+  .portrait img, .portrait svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .char-name { font-family: var(--font-head); font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
+  .char-class { font-size: 12px; color: var(--muted); margin: 3px 0 8px; }
+  .level-chip {
+    display: inline-block; font-family: var(--font-flavor); font-size: 11px; font-weight: 700;
+    color: var(--heading); background: rgba(152,93,199,0.12);
+    border: 1px solid var(--heading); border-radius: 20px; padding: 3px 10px;
+  }
+  .xp-wrap { margin-top: 10px; }
+  .xp-label { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .xp-bar { background: var(--card2); border-radius: 99px; height: 5px; overflow: hidden; }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, var(--cobalt), var(--juicy)); border-radius: 99px; transition: width 0.5s; }
+
+  table.abilities { width: 100%; border-collapse: collapse; }
+  .abilities th {
+    font-family: var(--font-head); font-size: 9px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border);
+  }
+  .abilities td { padding: 8px; border-bottom: 1px solid rgba(57,41,137,0.25); font-size: 13px; }
+  .abilities tr:last-child td { border-bottom: none; }
+  .ab-name { font-family: var(--font-head); font-weight: 700; font-size: 11px; letter-spacing: 0.03em; }
+  .ab-sigil { color: var(--juicy); margin-right: 5px; }
+  .ab-what { font-family: var(--font-body); font-size: 10px; color: var(--muted); display: block; margin-left: 18px; font-weight: 400; }
+  .ab-score { font-family: var(--font-flavor); font-size: 14px; font-weight: 700; color: var(--heading); white-space: nowrap; }
+  .ab-week { font-family: var(--font-flavor); font-size: 11px; color: var(--juicy); white-space: nowrap; }
+
+  .meter-wrap { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .meter-wrap + .meter-wrap { border-top: none; margin-top: 0; padding-top: 6px; }
+  .meter-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .meter-name { font-family: var(--font-head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .meter-tier { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); }
+  .meter-bar { background: var(--card2); border-radius: 99px; height: 7px; overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 99px; transition: width 0.5s; }
+
+  .vitals-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .energy-star { font-size: 24px; background: none; border: none; cursor: pointer; color: var(--muted); padding: 2px; }
+  .energy-star.on { color: var(--code); }
+  .vitals-strip { display: flex; gap: 6px; margin-top: 12px; }
+  .vs-col { flex: 1; text-align: center; }
+  .vs-sym { font-size: 13px; color: var(--heading); }
+  .vs-lbl { font-family: var(--font-flavor); font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+  .day-nav { display: flex; gap: 6px; margin: 2px 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .day-nav::-webkit-scrollbar { display: none; }
+  .day-btn {
+    flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: transparent; color: var(--muted); cursor: pointer; font-family: var(--font-flavor);
+  }
+  .day-btn .dl { font-size: 10px; letter-spacing: 0.05em; }
+  .day-btn .dn { font-size: 13px; }
+  .day-btn.active { background: rgba(152,93,199,0.12); border-color: var(--heading); color: var(--heading); }
+
+  .section-label {
+    font-family: var(--font-head); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px;
+  }
+  .block-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 10px; margin-bottom: 8px;
+    border: 1px solid var(--border); background: var(--card); cursor: pointer;
+  }
+  .block-card.done { opacity: 0.45; }
+  .block-card.done .check-ring { background: var(--heading); border-color: var(--heading); }
+  .block-card.done .check-ring::after { opacity: 1; }
+  .color-bar { width: 3px; height: 34px; border-radius: 3px; flex-shrink: 0; }
+  .novel-bar { background: var(--novel); } .story-bar { background: var(--story); }
+  .tarot-bar { background: var(--tarot); } .fitness-bar { background: var(--fitness); }
+  .code-bar { background: var(--code); }
+  .art-bar { background: var(--art); box-shadow: 0 0 6px var(--art); }
+  .meditation-bar { background: var(--meditate); }
+  .community-bar { background: var(--community); }
+  .crossfunctional-bar { background: var(--crossfn); }
+  .rest-bar { background: var(--muted); }
+  .block-title { font-family: var(--font-head); font-size: 13px; font-weight: 700; letter-spacing: 0.01em; }
+  .block-time { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); }
+  .block-note { font-size: 11px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .block-info { flex: 1; min-width: 0; }
+  .check-ring { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); flex-shrink: 0; position: relative; }
+  .check-ring::after {
+    content: '✓'; position: absolute; inset: 0; display: flex;
+    align-items: center; justify-content: center; font-size: 12px; color: var(--bg); opacity: 0;
+  }
+  .block-card.rest-block { background: transparent; border-style: dashed; }
+  .rest-night-banner { border-radius: 10px; padding: 14px; margin-bottom: 8px; background: var(--card2); border: 1px solid var(--border); text-align: center; }
+  .rest-night-banner p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  details.fold { border: 1px solid var(--border); border-radius: 10px; background: var(--card2); margin-bottom: 8px; overflow: hidden; }
+  .fold summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold-sigil { font-size: 18px; color: var(--juicy); width: 24px; text-align: center; flex-shrink: 0; }
+  .fold-name { font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; flex: 1; }
+  .fold-sub { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); text-align: right; }
+  .fold-body { padding: 0 14px 12px 48px; }
+  .spell-step { font-size: 13px; line-height: 1.6; padding: 3px 0; }
+  .spell-step::before { content: '✧ '; color: var(--heading); }
+  .fold-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .cast-count { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); }
+
+  textarea.field { resize: vertical; min-height: 74px; line-height: 1.5; width: 100%; }
+  .ink-entry { padding: 10px 0; border-bottom: 1px solid rgba(57,41,137,0.25); }
+  .ink-entry:last-child { border-bottom: none; }
+  .ink-meta { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; }
+  .ink-text { font-size: 13px; line-height: 1.6; margin-top: 4px; white-space: pre-wrap; }
+
+  .vibes { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .vibe {
+    font-family: var(--font-flavor); font-size: 10px; padding: 4px 10px; border-radius: 20px;
+    border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .vibe.on { border-color: var(--art); color: var(--art); box-shadow: 0 0 6px rgba(88,255,51,0.3); }
+  .vibe-tags { font-family: var(--font-flavor); font-size: 9px; color: var(--art); }
+
+  .form-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .field {
+    flex: 1; min-width: 110px;
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; color: var(--text);
+    font-family: var(--font-body); font-size: 14px; outline: none; -webkit-appearance: none;
+  }
+  .field::placeholder { color: var(--muted); }
+  .field:focus, button:focus-visible { outline: 2px solid var(--heading); outline-offset: 1px; }
+  select.field { color: var(--text); }
+  .btn {
+    background: var(--heading); color: #fff; border: none;
+    border-radius: 8px; padding: 10px 16px;
+    font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer;
+  }
+  .btn.juicy { background: var(--juicy); }
+  .btn.artmode { background: var(--art); color: #06210a; }
+  .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn.mini { padding: 6px 12px; font-size: 11px; }
+
+  .skulls { display: flex; gap: 6px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .skull { font-size: 20px; cursor: pointer; filter: grayscale(1) opacity(0.35); background: none; border: none; padding: 2px; }
+  .skull.on { filter: none; }
+  .diamond { font-size: 18px; background: none; border: none; cursor: pointer; color: var(--muted); padding: 2px; }
+  .diamond.on { color: var(--juicy); }
+  .picker-cyan .diamond.on { color: var(--code); }
+
+  .review-item { padding: 10px 0; border-bottom: 1px solid rgba(57,41,137,0.25); }
+  .review-item:last-child { border-bottom: none; }
+  .review-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .review-title { font-size: 13px; font-weight: 500; }
+  .review-skulls { font-size: 12px; white-space: nowrap; }
+  .review-meta { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .review-note { font-size: 12px; color: var(--muted); margin-top: 4px; font-style: italic; line-height: 1.5; }
+  .del { background: none; border: none; color: var(--muted); font-family: var(--font-flavor); font-size: 10px; cursor: pointer; padding: 2px 4px; }
+  .del:hover { color: var(--juicy); }
+
+  .prog-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .prog-value { font-family: var(--font-head); font-size: 19px; font-weight: 700; }
+  .prog-goal { font-family: var(--font-flavor); font-size: 10px; color: var(--muted); }
+  .prog-bar-wrap { background: var(--card2); border-radius: 99px; height: 5px; overflow: hidden; }
+  .prog-bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s; }
+  .novel-fill { background: var(--novel); } .story-fill { background: var(--story); }
+  .tarot-fill { background: var(--tarot); }
+
+  .chart { display: flex; gap: 6px; align-items: flex-end; height: 90px; margin-top: 12px; }
+  .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .chart-bar { width: 100%; max-width: 34px; background: linear-gradient(180deg, var(--juicy), var(--cobalt)); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .chart-lbl { font-family: var(--font-flavor); font-size: 9px; color: var(--muted); }
+  .chart-val { font-family: var(--font-flavor); font-size: 9px; color: var(--heading); }
+
+  .streak-row { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .streak-card { flex: 1; min-width: 60px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 4px; text-align: center; }
+  .streak-num { font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--heading); }
+  .streak-lbl { font-family: var(--font-flavor); font-size: 8px; color: var(--muted); margin-top: 2px; }
+
+  .mode-toggle { display: flex; gap: 8px; margin-top: 10px; }
+  .mode-btn {
+    flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; color: var(--muted); font-family: var(--font-flavor);
+    font-size: 11px; cursor: pointer;
+  }
+  .mode-btn.on-create { border-color: var(--heading); color: var(--heading); }
+  .mode-btn.on-destroy { border-color: var(--art); color: var(--art); box-shadow: 0 0 6px rgba(88,255,51,0.3); }
+
+  .view { display: none; }
+  .view.active { display: block; }
+  .tab-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    padding: 8px 4px calc(var(--safe-bottom) + 8px);
+    background: var(--bg); border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; z-index: 10;
+  }
+  .tab-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-family: var(--font-flavor); font-size: 8px; color: var(--muted); background: none; border: none;
+    cursor: pointer; padding: 4px 6px; border-radius: 8px;
+  }
+  .tab-btn.active { color: var(--heading); }
+  .tab-icon { font-size: 17px; line-height: 1; }
+
+  .toast {
+    position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(16px);
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 9px 18px; font-family: var(--font-flavor); font-size: 11px;
+    opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap; z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 720px) {
+    .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="starfield" aria-hidden="true"></div>
+
+<div class="app">
+  <div class="header">
+    <div class="status-band">✧ ALL SYSTEMS: WELL ✧</div>
+    <div class="site-name">A Horrorbound Heart</div>
+    <div class="header-readout">
+      <span>ORBITAL GRIMOIRE</span>
+      <span id="orbit-day">ORBIT DAY 1</span>
+      <button class="moon-chip" id="moon-chip" onclick="cycleMoon()" title="Tap to change the moon phase">🌑</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="view active" id="view-sheet">
+
+      <div class="quote-box">
+        <div class="quote-inner">
+          <div class="quote-text" id="quote-text"></div>
+          <div class="quote-edit"><button class="btn ghost mini" onclick="editQuote()">rewrite</button></div>
+        </div>
+      </div>
+
+      <div class="sheet-grid">
+        <div>
+          <div class="panel">
+            <div class="sheet-top">
+              <div class="portrait">
+                <svg id="portrait-default" viewBox="0 0 100 133" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="100" height="133" fill="#221240"/>
+                  <g stroke="#5F278B" stroke-width="0.6" opacity="0.8">
+                    <line x1="50" y1="14" x2="50" y2="34"/><line x1="50" y1="99" x2="50" y2="119"/>
+                    <line x1="10" y1="66" x2="30" y2="66"/><line x1="70" y1="66" x2="90" y2="66"/>
+                    <line x1="22" y1="34" x2="36" y2="50"/><line x1="64" y1="83" x2="78" y2="98"/>
+                    <line x1="78" y1="34" x2="64" y2="50"/><line x1="36" y1="83" x2="22" y2="98"/>
+                  </g>
+                  <ellipse cx="50" cy="66" rx="26" ry="17" fill="none" stroke="#985DC7" stroke-width="1.6"/>
+                  <circle cx="50" cy="66" r="10" fill="#2C1850" stroke="#D431A1" stroke-width="1.2"/>
+                  <path d="M45 66 a2.6 2.6 0 1 1 5 0 a2.6 2.6 0 1 0 5 0 a2.6 2.6 0 1 1 -5 0 a2.6 2.6 0 1 0 -5 0" fill="none" stroke="#4FD1E8" stroke-width="1.2"/>
+                  <circle cx="50" cy="66" r="33" fill="none" stroke="#392989" stroke-width="0.5" opacity="0.8"/>
+                </svg>
+              </div>
+              <div>
+                <div class="char-name">Hexvyn</div>
+                <div class="char-class">Hollow God · mortal form<br>Station keeper · Void, Creation, Destruction</div>
+                <span class="level-chip" id="level-chip">Level 1</span>
+                <div class="xp-wrap">
+                  <div class="xp-label"><span>XP</span><span id="xp-label">0 / 100</span></div>
+                  <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+                </div>
+              </div>
+            </div>
+            <p class="flavor" style="margin-top:12px">"I unmade stars before I learned to sleep. Now I keep a station among them, and it gets cold at night."</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-h"><span><span class="sigil">☿</span>Vitals</span><span class="count" id="vitals-state"></span></div>
+            <div class="vitals-row" id="energy-picker" role="radiogroup" aria-label="Energy level, 1 to 5">
+              <button class="energy-star" data-v="1" aria-label="Energy 1">✦</button>
+              <button class="energy-star" data-v="2" aria-label="Energy 2">✦</button>
+              <button class="energy-star" data-v="3" aria-label="Energy 3">✦</button>
+              <button class="energy-star" data-v="4" aria-label="Energy 4">✦</button>
+              <button class="energy-star" data-v="5" aria-label="Energy 5">✦</button>
+              <input class="field" id="energy-word" type="text" placeholder="one word for today (optional)" style="min-width:150px">
+              <button class="btn mini" onclick="saveEnergy()">Log</button>
+            </div>
+            <div class="vitals-strip" id="vitals-strip"></div>
+            <p class="flavor" style="margin-top:10px" id="stress-readout"></p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-h"><span><span class="sigil">◈</span>Ability Scores</span></div>
+            <table class="abilities">
+              <thead><tr><th>Ability</th><th>Score</th><th>Wk</th></tr></thead>
+              <tbody id="abilities-body"></tbody>
+            </table>
+
+            <div class="meter-wrap">
+              <div class="meter-top">
+                <span class="meter-name" style="color:var(--art)">⌇ MADNESS</span>
+                <span class="meter-tier" id="madness-tier">dormant</span>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="madness-fill" style="width:0%;background:var(--art);box-shadow:0 0 8px var(--art)"></div></div>
+            </div>
+
+            <div class="meter-wrap">
+              <div class="meter-top">
+                <span class="meter-name" style="color:var(--code)">△ DEVELOPMENT SCALE</span>
+                <span class="meter-tier" id="dev-tier">gathering evidence</span>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="dev-fill" style="width:0%;background:var(--code);box-shadow:0 0 8px var(--code)"></div></div>
+              <p class="flavor" style="margin-top:6px">rises from domain-tagged wins filed in The Case — last 90 days, weighted by impact</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="panel-h"><span><span class="sigil">☽</span>Standard Actions</span><span class="count" id="today-summary"></span></div>
+            <div id="sheet-today"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-h"><span><span class="sigil">✧</span>Open Loops</span></div>
+            <div id="open-loops" class="flavor"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-today">
+      <div class="day-nav" id="day-nav"></div>
+      <div id="schedule-blocks"></div>
+    </div>
+
+    <div class="view" id="view-grimoire">
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">⚝</span>The Spellbook</span><span class="count" id="spell-count"></span></div>
+        <div id="spell-list"></div>
+        <p class="flavor" style="margin-top:8px">edit these or write your own — HOW TO 7 in the code</p>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">🖋</span>Quick Spill of Ink</span></div>
+        <textarea class="field" id="ink-input" placeholder="Spill it — a thought, a fragment, a thing the body noticed. No editing allowed."></textarea>
+        <div class="form-row"><button class="btn juicy" onclick="addInk()">Seal the entry</button></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">☾</span>The Ledger</span><span class="count" id="ink-count"></span></div>
+        <div id="ink-list"></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-fear">
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">◐</span>Log a viewing</span></div>
+        <div class="form-row">
+          <input class="field" id="rev-title" type="text" placeholder="Film title" style="flex:2">
+        </div>
+        <div class="skulls" id="skull-picker" role="radiogroup" aria-label="Rating out of five skulls">
+          <button class="skull" data-v="1" aria-label="1 skull">💀</button>
+          <button class="skull" data-v="2" aria-label="2 skulls">💀</button>
+          <button class="skull" data-v="3" aria-label="3 skulls">💀</button>
+          <button class="skull" data-v="4" aria-label="4 skulls">💀</button>
+          <button class="skull" data-v="5" aria-label="5 skulls">💀</button>
+          <span class="flavor" id="skull-hint" style="margin-left:6px">rate it</span>
+        </div>
+        <div class="form-row">
+          <input class="field" id="rev-note" type="text" placeholder="One line — what did it know?">
+          <button class="btn" onclick="addReview()">Add review</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">💀</span>The Fear Study</span><span class="count" id="rev-count"></span></div>
+        <div id="review-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">📖</span>Shelve a tome</span></div>
+        <div class="form-row">
+          <input class="field" id="book-title" type="text" placeholder="Book title" style="flex:2">
+          <button class="btn" onclick="addBook()">Shelve it</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">☾</span>The Tome Ledger</span><span class="count" id="book-count"></span></div>
+        <div id="book-list"></div>
+        <p class="flavor" style="margin-top:8px">open a tome to turn pages, tag its vibes, and leave thoughts — vibe words are editable, HOW TO 9</p>
+      </div>
+    </div>
+
+    <div class="view" id="view-vault">
+      <div class="streak-row">
+        <div class="streak-card"><div class="streak-num" id="done-today-num">0</div><div class="streak-lbl">done today</div></div>
+        <div class="streak-card"><div class="streak-num" id="week-pct">0%</div><div class="streak-lbl">week checked</div></div>
+        <div class="streak-card"><div class="streak-num" id="wk-workouts">0</div><div class="streak-lbl">workouts / wk</div></div>
+        <div class="streak-card"><div class="streak-num" id="wk-code">0</div><div class="streak-lbl">code / wk</div></div>
+        <div class="streak-card"><div class="streak-num" id="wk-meditation">0</div><div class="streak-lbl">sits / wk</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">✒</span>Ink — words this week</span></div>
+        <div class="chart" id="words-chart"></div>
+        <div class="form-row">
+          <input class="field" id="novel-input" type="number" inputmode="numeric" placeholder="Add words written today" min="0">
+          <button class="btn" onclick="addWords()">Add</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil" style="color:var(--art)">⌇</span>The Atelier — art log</span><span class="count" id="art-count"></span></div>
+        <div class="mode-toggle">
+          <button class="mode-btn" id="mode-create" onclick="setArtMode('create')">✦ Creation — paint, assemble, build</button>
+          <button class="mode-btn" id="mode-destroy" onclick="setArtMode('destroy')">⌇ Destruction — cut, tear, collage</button>
+        </div>
+        <div class="form-row">
+          <input class="field" id="art-what" type="text" placeholder="What did you make (or unmake)?">
+          <input class="field" id="art-min" type="number" inputmode="numeric" placeholder="Minutes" min="1" style="max-width:110px">
+          <button class="btn artmode" onclick="addArt()">Log it</button>
+        </div>
+        <div id="art-list" style="margin-top:8px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil" style="color:var(--meditate)">⊚</span>Stillness — meditation log</span><span class="count" id="meditation-count"></span></div>
+        <div class="form-row">
+          <input class="field" id="med-min" type="number" inputmode="numeric" placeholder="Minutes" min="1" style="max-width:110px">
+          <input class="field" id="med-note" type="text" placeholder="Breath focus, body scan, silence...">
+          <button class="btn" onclick="addMeditation()">Log it</button>
+        </div>
+        <div id="meditation-list" style="margin-top:8px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">♇</span>Flesh — workout log</span></div>
+        <div class="form-row">
+          <select class="field" id="wo-type">
+            <option>Strength</option><option>Cardio</option>
+            <option>Walk / Yoga</option><option>Stretch</option>
+          </select>
+          <input class="field" id="wo-min" type="number" inputmode="numeric" placeholder="Minutes" min="1" style="max-width:110px">
+          <button class="btn" onclick="addWorkout()">Log it</button>
+        </div>
+        <div id="workout-list" style="margin-top:8px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil" style="color:var(--code)">⌬</span>Signal — coding log</span></div>
+        <div class="form-row">
+          <input class="field" id="code-what" type="text" placeholder="What did you build?">
+          <input class="field" id="code-min" type="number" inputmode="numeric" placeholder="Minutes" min="1" style="max-width:110px">
+          <button class="btn" onclick="addCode()">Log it</button>
+        </div>
+        <div id="code-list" style="margin-top:8px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">△</span>The Case — domain-tagged wins</span><span class="count" id="pd-count"></span></div>
+        <div class="form-row">
+          <select class="field" id="pd-domain" style="max-width:170px"></select>
+          <input class="field" id="pd-what" type="text" placeholder="What happened? Be specific — future-you cites this">
+        </div>
+        <div class="skulls picker-cyan" id="pd-impact-picker" role="radiogroup" aria-label="Impact, 1 to 5">
+          <button class="diamond" data-v="1" aria-label="Impact 1">◆</button>
+          <button class="diamond" data-v="2" aria-label="Impact 2">◆</button>
+          <button class="diamond" data-v="3" aria-label="Impact 3">◆</button>
+          <button class="diamond" data-v="4" aria-label="Impact 4">◆</button>
+          <button class="diamond" data-v="5" aria-label="Impact 5">◆</button>
+          <span class="flavor" id="pd-impact-hint" style="margin-left:6px">impact</span>
+        </div>
+        <div class="form-row"><button class="btn" onclick="addProdev()">File it</button></div>
+        <div id="pd-list" style="margin-top:8px"></div>
+        <p class="flavor" style="margin-top:8px">evidence for the case — domains + impact are editable, HOW TO 12</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">▽</span>Hull Stress — pressure readings</span><span class="count" id="stress-count"></span></div>
+        <div class="form-row">
+          <input class="field" id="stress-what" type="text" placeholder="Name the strain — naming it charts it">
+        </div>
+        <div class="skulls" id="stress-picker" role="radiogroup" aria-label="Pressure level, 1 to 5">
+          <button class="diamond" data-v="1" aria-label="Pressure 1">◆</button>
+          <button class="diamond" data-v="2" aria-label="Pressure 2">◆</button>
+          <button class="diamond" data-v="3" aria-label="Pressure 3">◆</button>
+          <button class="diamond" data-v="4" aria-label="Pressure 4">◆</button>
+          <button class="diamond" data-v="5" aria-label="Pressure 5">◆</button>
+          <span class="flavor" style="margin-left:6px" id="stress-hint">how heavy?</span>
+          <button class="btn mini" onclick="addStress()" style="margin-left:auto">Chart it</button>
+        </div>
+        <div id="stress-list" style="margin-top:8px"></div>
+        <p class="flavor" style="margin-top:8px">a reading, not a verdict — charted strain is easier to steer around</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">★</span>Campaign goals</span></div>
+        <div id="goal-cards"></div>
+        <div class="form-row">
+          <input class="field" id="story-input" type="number" inputmode="numeric" placeholder="Stories finished" min="0">
+          <input class="field" id="tarot-input" type="number" inputmode="numeric" placeholder="Tarot cards done" min="0">
+          <button class="btn" onclick="addCounts()">Add</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><span><span class="sigil">○</span>Escape pod — keep it safe</span></div>
+        <div class="form-row">
+          <button class="btn ghost" onclick="exportData()">Back up data</button>
+          <button class="btn ghost" onclick="importData()">Restore backup</button>
+          <button class="btn ghost" onclick="resetConfirm()">Reset all</button>
+        </div>
+        <p class="flavor" style="margin-top:8px">your data lives only in this browser — back up now and then, paste it into an Obsidian note</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" id="tab-sheet" onclick="switchTab('sheet')"><span class="tab-icon">◈</span>Sheet</button>
+  <button class="tab-btn" id="tab-today" onclick="switchTab('today')"><span class="tab-icon">☽</span>Today</button>
+  <button class="tab-btn" id="tab-grimoire" onclick="switchTab('grimoire')"><span class="tab-icon">⚝</span>Grimoire</button>
+  <button class="tab-btn" id="tab-fear" onclick="switchTab('fear')"><span class="tab-icon">💀</span>Studies</button>
+  <button class="tab-btn" id="tab-vault" onclick="switchTab('vault')"><span class="tab-icon">✦</span>Vault</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ┌───────────────────────────────────────────────────────────────┐
+   │ HOW TO 4 — EDIT THE WEEKLY SCHEDULE                           │
+   │ Days: 0=Sunday ... 6=Saturday. One block per line:            │
+   │   {section:'...', time:'...', title:'...', type:'...',        │
+   │    note:'...'},                                               │
+   │ type = novel | story | tarot | fitness | code | art |         │
+   │        meditation | community | crossfunctional | rest        │
+   │ (type sets the stripe color — HOW TO 1).                      │
+   │ To add a block: copy an existing line, paste it inside the    │
+   │ right day's [ ], edit the words. Keep the comma at the end    │
+   │ of every line except the last one in each day.                │
+   │ A block with type 'rest' and title 'Rest & Buffer' gets a     │
+   │ special banner instead of a checkbox.                          │
+   │                                                                 │
+   │ The whole checklist clears itself automatically at the start  │
+   │ of each new week (default: Sunday) — see WEEK_START_DAY near   │
+   │ todayStr() below to change which day that is.                  │
+   └───────────────────────────────────────────────────────────────┘ */
+const SCHEDULE = {
+  0: [ // Sunday
+    {section:'Morning — grounding', time:'anytime', title:'Meditation', type:'meditation', note:'Even five minutes counts'},
+    {section:'Evening — after work', time:'6:00–6:30 PM', title:'Gentle Walk or Yoga', type:'fitness', note:'Recovery movement — easy and restorative'},
+    {section:'Evening — station maintenance', time:'7:30–8:30 PM', title:'Coding Session', type:'code', note:'Site + grimoire work — small, steady commits'},
+    {section:'Late night — your peak window', time:'9:00–11:00 PM', title:'Novel Deep Dive', type:'novel', note:'Weekend long session — aim for 1,000+ words'}
+  ],
+  1: [ // Monday
+    {section:'Morning — grounding', time:'anytime', title:'Meditation', type:'meditation', note:'Even five minutes counts'},
+    {section:'Creative anchor', time:'12:00–1:00 PM', title:'Novel Draft', type:'novel', note:'300–500 words, lighter session'},
+    {section:'Workday — station ops', time:'anytime', title:'Community Ops Pass', type:'community', note:'Reports queue, escalations, member questions, digest'},
+    {section:'After work — move', time:'6:00–6:45 PM', title:'Strength Training', type:'fitness', note:'Squats, deadlifts, rows, push variations'},
+    {section:'Late night — your peak window', time:'9:00–11:00 PM', title:'Novel Deep Work', type:'novel', note:'500–1,000 words, no interruptions'}
+  ],
+  2: [ // Tuesday
+    {section:'Morning — grounding', time:'anytime', title:'Meditation', type:'meditation', note:'Even five minutes counts'},
+    {section:'Creative anchor', time:'12:00–1:00 PM', title:'Short Story', type:'story', note:'Draft or revise'},
+    {section:'Workday — station ops', time:'anytime', title:'Cross-Functional Sync', type:'crossfunctional', note:'Check-ins, shared docs, handoffs with other teams'},
+    {section:'After work — move', time:'6:00–6:30 PM', title:'Cardio', type:'fitness', note:'Walk, cycling, dance — whatever you enjoy'},
+    {section:'Late night — your peak window', time:'9:00–11:00 PM', title:'Collage Session', type:'art', note:'Cut, tear, reassemble — deck or otherwise'}
+  ],
+  3: [ // Wednesday
+    {section:'Morning — grounding', time:'anytime', title:'Meditation', type:'meditation', note:'Even five minutes counts'},
+    {section:'Creative anchor', time:'12:00–1:00 PM', title:'Tarot Sketch', type:'tarot', note:'Concepts, imagery, card design'},
+    {section:'Workday — station ops', time:'anytime', title:'Community Ops Pass', type:'community', note:'Reports queue, escalations, member questions, digest'},
+    {section:'After work — move', time:'6:00–6:45 PM', title:'Strength Training', type:'fitness', note:'Squats, deadlifts, rows, push variations'},
+    {section:'Late night', time:'9:00 PM+', title:'Rest & Buffer', type:'rest', note:'Mid-week reset — intentionally free'}
+  ],
+  4: [ // Thursday
+    {section:'Morning — grounding', time:'anytime', title:'Meditation', type:'meditation', note:'Even five minutes counts'},
+    {section:'Creative anchor', time:'12:00–1:00 PM', title:'Novel Draft', type:'novel', note:'300–500 words, lighter session'},
+    {section:'Workday — station ops', time:'anytime', title:'Cross-Functional Sync', type:'crossfunctional', note:'Check-ins, shared docs, handoffs with other teams'},
+    {section:'After work — move', time:'6:00–6:30 PM', title:'Cardio', type:'fitness', note:'Walk, cycling, dance — whatever you enjoy'},
+    {section:'Late night — your peak window', time:'9:00–11:00 PM', title:'Story Draft / Edit', type:'story', note:'Draft new material or revise existing work'}
+  ],
+  5: [ // Friday
+    {section:'Morning — grounding', time:'anytime', title:'Meditation', type:'meditation', note:'Even five minutes counts'},
+    {section:'Creative anchor', time:'12:00–1:00 PM', title:'Weekly Review & Plan', type:'rest', note:'Look back, update tracker, set weekend intentions'},
+    {section:'Workday — station ops', time:'anytime', title:'Community Ops Pass', type:'community', note:'Reports queue, escalations, member questions, digest'},
+    {section:'After work — move', time:'6:00–6:30 PM', title:'Walk / Stretch', type:'fitness', note:'Light mobility — hips, back, shoulders'},
+    {section:'Late night — your peak window', time:'9:00–11:00 PM', title:'Collage Session', type:'art', note:'Cut, tear, reassemble — deck or otherwise'}
+  ],
+  6: [ // Saturday
+    {section:'Morning — grounding', time:'anytime', title:'Meditation', type:'meditation', note:'Even five minutes counts'},
+    {section:'Afternoon — station maintenance', time:'4:00–5:00 PM', title:'Coding Session', type:'code', note:'Longer build window — site, dashboard, experiments'},
+    {section:'After work — move', time:'6:00–7:00 PM', title:'Cardio (long)', type:'fitness', note:'45–60 min — your heart health anchor'},
+    {section:'Late night — your peak window', time:'9:00–11:00 PM', title:'Story Deep Dive', type:'story', note:'Extended session — draft, revise, or polish'}
+  ]
+};
+
+const GOALS = { novelWords: 80000, storiesYear: 12, tarotDeck: 78 };
+
+const OPEN_LOOPS = [
+  'Hosting + WordPress install',
+  'Theme that can carry the v8 mockup',
+  'Write the About Hexvyn page',
+  'First post in each section'
+];
+
+const VIBES = [
+  'haunted', 'tender', 'unhinged', 'cozy dread', 'slow burn',
+  'rotten & lovely', 'devoured it', 'luminous', 'made me feral', 'sacred'
+];
+
+const SPELLS = [
+  { sigil:'☿', name:'Spell of the Unclouded Eye', domain:'before writing',
+    steps:[
+      'Silence the machines that want your attention.',
+      'Three slow breaths — in through the nose, out like fog.',
+      'Write one true sentence. It does not have to be good.',
+      'Begin. The eye is open.'
+    ]},
+  { sigil:'✴', name:'Ward Against the Blank Page', domain:'when stuck',
+    steps:[
+      'Set a timer for five minutes.',
+      'Write without stopping — badly, on purpose.',
+      'Do not delete anything until the timer dies.',
+      'Keep one line from the wreckage. That line is the door.'
+    ]},
+  { sigil:'☾', name:'Binding of the Scattered Mind', domain:'grounding',
+    steps:[
+      'Name five things you can see.',
+      'Four you can touch. Three you can hear.',
+      'Two you can smell. One you can taste.',
+      'You are in the body. The body is on the station. All is well.'
+    ]},
+  { sigil:'⌇', name:'Rite of Sacred Violence', domain:'before collaging',
+    steps:[
+      'Lay out the materials like an offering.',
+      'Choose one image that deserves to be unmade.',
+      'Cut without apology — destruction is half the domain.',
+      'Reassemble. What survives the scissors was always the real picture.'
+    ]},
+  { sigil:'⊚', name:'Rite of the Still Reactor', domain:'before meditating',
+    steps:[
+      'Sit. Let the shoulders drop from around the ears.',
+      'Breathe in for four, hold for four, out for six.',
+      'When a thought arrives, nod to it. Do not invite it to stay.',
+      'The reactor does not need to be silent — only steady.'
+    ]},
+  { sigil:'♇', name:'The Body Remembers', domain:'before movement',
+    steps:[
+      'Change clothes — this is the vestment, it matters.',
+      'Two minutes of slow stretching, no phone.',
+      'Tell the body one thing it did well last time.',
+      'Begin. Strength is a spell cast in repetitions.'
+    ]},
+  { sigil:'◈', name:'Rite of the Closed Loop', domain:'finishing work',
+    steps:[
+      'Save the file. Back up the data.',
+      'Cross the task off wherever it lives.',
+      'Say what you finished out loud, even to an empty room.',
+      'Close the tab. The loop is sealed. Do not reopen it tonight.'
+    ]},
+  { sigil:'✧', name:'Summoning of Small Courage', domain:'before sharing work',
+    steps:[
+      'Read the piece once as a stranger, not its maker.',
+      'Fix only what snags. Perfection is a trap laid by the void.',
+      'Remember: no one else can see the version in your head.',
+      'Post it. Step away from the airlock. Done is holy.'
+    ]}
+];
+
+const PHASES = [
+  {sym:'🌑', name:'New Moon'}, {sym:'🌒', name:'Waxing Crescent'},
+  {sym:'🌓', name:'First Quarter'}, {sym:'🌔', name:'Waxing Gibbous'},
+  {sym:'🌕', name:'Full Moon'}, {sym:'🌖', name:'Waning Gibbous'},
+  {sym:'🌗', name:'Last Quarter'}, {sym:'🌘', name:'Waning Crescent'}
+];
+
+const DEFAULT_QUOTE = '"I did not come this far, across that much void, to leave the page blank."';
+
+const DOMAINS = ['Community Ops', 'Cross-Functional', 'Creative Direction', 'Technical / Systems', 'Leadership', 'General'];
+
+function calcDevelopment() {
+  const cutoff = todayStr(-90);
+  const recent = state.prodev.filter(p => p.date >= cutoff);
+  const score = recent.reduce((a, p) => a + (p.impact || 1), 0);
+  const tiers = [
+    [0, 'gathering evidence'], [6, 'building the case'],
+    [14, 'promotion-ready'], [24, 'overdue'], [36, 'undeniable']
+  ];
+  let tier = tiers[0][1];
+  for (const [min, name] of tiers) if (score >= min) tier = name;
+  return { score, tier, pct: Math.min(100, Math.round(score / 36 * 100)) };
+}
+
+function calcXP() {
+  const checked = Object.values(state.checked).filter(Boolean).length;
+  const casts = Object.values(state.casts).reduce((a,n)=>a+n, 0);
+  const pages = state.books.reduce((a,b)=>a+(b.pages||0), 0);
+  const devImpact = state.prodev.reduce((a,p)=>a+(p.impact||1), 0);
+  return Math.floor(state.novel / 100)
+       + state.story * 50
+       + state.tarot * 20
+       + state.workouts.length * 15
+       + state.code.length * 15
+       + state.art.length * 15
+       + state.meditation.length * 10
+       + state.reviews.length * 20
+       + Math.floor(pages / 10)
+       + devImpact * 8
+       + state.ink.length * 10
+       + Object.keys(state.energy).length * 5
+       + state.stress.length * 5
+       + casts * 10
+       + checked * 10;
+}
+function calcLevel(xp) { return 1 + Math.floor(Math.sqrt(xp / 100)); }
+function xpForLevel(lv) { return Math.pow(lv - 1, 2) * 100; }
+
+function calcMadness() {
+  const cutoff = todayStr(-30);
+  const recent = state.art.filter(a => a.date >= cutoff);
+  const score = recent.reduce((a, s) => a + (s.mode === 'destroy' ? 2 : 1), 0);
+  const tiers = [
+    [0, 'dormant'], [1, 'stirring'], [4, 'frothing'],
+    [8, 'rapturous'], [13, 'INCANDESCENT']
+  ];
+  let tier = tiers[0][1];
+  for (const [min, name] of tiers) if (score >= min) tier = name;
+  return { score, tier, pct: Math.min(100, Math.round(score / 15 * 100)) };
+}
+
+const KEY = 'hh-grimoire-v1';
+let state = {
+  novel:0, story:0, tarot:0, checked:{},
+  reviews:[], workouts:[], code:[], art:[], meditation:[], words:[], ink:[], books:[],
+  prodev:[], stress:[], taskLog:[],
+  energy:{}, casts:{}, moon:0, missionStart:null, weekStart:null, quote:''
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(KEY);
+    if (s) { state = Object.assign(state, JSON.parse(s)); }
+    else {
+      const prev = localStorage.getItem('hh-sheet-v1') || localStorage.getItem('hope-creative-v1');
+      if (prev) {
+        const o = JSON.parse(prev);
+        state.novel = o.novel || 0; state.story = o.story || 0; state.tarot = o.tarot || 0;
+        state.checked = o.checked || {};
+        state.reviews = o.reviews || []; state.workouts = o.workouts || []; state.words = o.words || [];
+      }
+    }
+  } catch(e) {}
+  if (!state.missionStart) state.missionStart = todayStr();
+  if (!state.quote) state.quote = DEFAULT_QUOTE;
+  if (!state.meditation) state.meditation = [];
+  if (!state.taskLog) state.taskLog = [];
+
+  const ws = weekStartStr();
+  if (!state.weekStart) {
+    state.weekStart = ws;
+  } else if (state.weekStart !== ws) {
+    state.checked = {};
+    state.weekStart = ws;
+    showToast('✧ A new week begins — the checklist resets');
+  }
+  saveState();
+}
+function saveState() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let currentDay = new Date().getDay();
+let pendingRating = 0, pendingEnergy = 0, pendingStress = 0, pendingImpact = 0, artMode = 'create';
+
+function todayStr(offset) {
+  const d = new Date(); d.setDate(d.getDate() + (offset || 0));
+  return d.toISOString().slice(0, 10);
+}
+/* Which weekday the checklist resets on: 0=Sunday ... 6=Saturday.
+   Change this one number to shift the reset day. */
+const WEEK_START_DAY = 0;
+function weekStartStr() {
+  const d = new Date();
+  const diff = (d.getDay() - WEEK_START_DAY + 7) % 7;
+  d.setDate(d.getDate() - diff);
+  return d.toISOString().slice(0, 10);
+}
+function last7() { const a=[]; for (let i=6;i>=0;i--) a.push(todayStr(-i)); return a; }
+function inLast7(dateStr) { return last7().includes(dateStr); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function cycleMoon() {
+  state.moon = (state.moon + 1) % PHASES.length;
+  saveState(); renderHeader();
+  showToast(PHASES[state.moon].sym + ' ' + PHASES[state.moon].name);
+}
+function renderHeader() {
+  const p = PHASES[state.moon] || PHASES[0];
+  document.getElementById('moon-chip').textContent = p.sym;
+  const days = Math.max(1, Math.round((new Date(todayStr()) - new Date(state.missionStart)) / 86400000) + 1);
+  document.getElementById('orbit-day').textContent = 'ORBIT DAY ' + days;
+}
+function editQuote() {
+  const q = prompt('Rewrite the quote:', state.quote);
+  if (q === null) return;
+  state.quote = q.trim() || DEFAULT_QUOTE;
+  saveState(); renderQuote();
+}
+function renderQuote() { document.getElementById('quote-text').textContent = state.quote; }
+
+function countCheckedByType(type) {
+  let total = 0, checkedCt = 0;
+  Object.keys(SCHEDULE).forEach(day => {
+    SCHEDULE[day].forEach((b, i) => {
+      if (b.type === type) {
+        total++;
+        if (state.checked[day + '-' + i]) checkedCt++;
+      }
+    });
+  });
+  return { checked: checkedCt, total };
+}
+
+function renderSheet() {
+  const xp = calcXP();
+  const lv = calcLevel(xp);
+  const base = xpForLevel(lv), next = xpForLevel(lv + 1);
+  const pct = Math.min(100, Math.round((xp - base) / (next - base) * 100));
+  document.getElementById('level-chip').textContent = 'Level ' + lv;
+  document.getElementById('xp-label').textContent = xp + ' / ' + next;
+  document.getElementById('xp-fill').style.width = pct + '%';
+
+  const wkWords = state.words.filter(w => inLast7(w.date)).reduce((a,w)=>a+w.n,0);
+  const wk = arr => arr.filter(x => inLast7(x.date)).length;
+  const pages = state.books.reduce((a,b)=>a+(b.pages||0), 0);
+  const creates = state.art.filter(a=>a.mode==='create').length;
+  const destroys = state.art.filter(a=>a.mode==='destroy').length;
+  const community = countCheckedByType('community');
+  const crossfn = countCheckedByType('crossfunctional');
+
+  const rows = [
+    {sig:'✒', name:'INK', what:'novel words', score: state.novel.toLocaleString(), week:'+'+wkWords.toLocaleString()},
+    {sig:'☾', name:'TALES', what:'stories drafted', score: state.story+' / '+GOALS.storiesYear, week:'—'},
+    {sig:'★', name:'THE DECK', what:'tarot cards', score: state.tarot+' / '+GOALS.tarotDeck, week:'—'},
+    {sig:'⌇', name:'THE WORK', what:'art · creation / destruction', score: 'C '+creates+' · D '+destroys, week:'+'+wk(state.art)},
+    {sig:'♇', name:'FLESH', what:'workouts logged', score: state.workouts.length, week:'+'+wk(state.workouts)},
+    {sig:'⌬', name:'SIGNAL', what:'coding sessions', score: state.code.length, week:'+'+wk(state.code)},
+    {sig:'⊚', name:'STILLNESS', what:'meditation sessions', score: state.meditation.length, week:'+'+wk(state.meditation)},
+    {sig:'◐', name:'VOID', what:'films studied', score: state.reviews.length, week:'+'+wk(state.reviews)},
+    {sig:'📖', name:'TOME', what:'pages turned', score: pages.toLocaleString(), week:'—'},
+    {sig:'⎈', name:'COMMAND', what:'community ops — checked this week', score: community.checked+' / '+community.total, week:'—'},
+    {sig:'⋈', name:'BRIDGE', what:'cross-functional — checked this week', score: crossfn.checked+' / '+crossfn.total, week:'—'},
+    {sig:'△', name:'ASCENT', what:'wins filed for the case', score: state.prodev.length, week:'+'+wk(state.prodev)}
+  ];
+  document.getElementById('abilities-body').innerHTML = rows.map(r =>
+    `<tr><td><span class="ab-sigil">${r.sig}</span><span class="ab-name">${r.name}</span><span class="ab-what">${r.what}</span></td>
+     <td class="ab-score">${r.score}</td><td class="ab-week">${r.week}</td></tr>`).join('');
+
+  const m = calcMadness();
+  document.getElementById('madness-tier').textContent = m.tier + ' · ' + m.score;
+  document.getElementById('madness-fill').style.width = m.pct + '%';
+
+  const d = calcDevelopment();
+  document.getElementById('dev-tier').textContent = d.tier + ' · ' + d.score;
+  document.getElementById('dev-fill').style.width = d.pct + '%';
+
+  const today = new Date().getDay();
+  const blocks = SCHEDULE[today] || [];
+  const nonRestIdx = blocks.map((b,i)=>i).filter(i => blocks[i].type !== 'rest');
+  const done = nonRestIdx.filter(i => state.checked[today+'-'+i]).length;
+  const total = nonRestIdx.length;
+  document.getElementById('today-summary').textContent = done + ' / ' + total + ' today';
+  document.getElementById('sheet-today').innerHTML = blocks.map((b,i)=> {
+    if (b.type === 'rest') return '';
+    const on = state.checked[today+'-'+i];
+    return `<div class="block-card ${on?'done':''}" onclick="toggleBlock(${today},${i})">
+      <div class="color-bar ${b.type}-bar"></div>
+      <div class="block-info"><div class="block-title">${b.title}</div><div class="block-time">${b.time}</div></div>
+      <div class="check-ring"></div></div>`;
+  }).join('') || '<p class="flavor">nothing scheduled — the void rests</p>';
+
+  document.getElementById('open-loops').innerHTML = OPEN_LOOPS.map(l => '☐ ' + esc(l)).join('<br>');
+}
+
+function setEnergy(v) {
+  pendingEnergy = v;
+  document.querySelectorAll('#energy-picker .energy-star').forEach(s =>
+    s.classList.toggle('on', Number(s.dataset.v) <= v));
+}
+document.getElementById('energy-picker').addEventListener('click', e => {
+  const b = e.target.closest('.energy-star'); if (b) setEnergy(Number(b.dataset.v));
+});
+function saveEnergy() {
+  if (!pendingEnergy) { showToast('Tap a star first — how bright is the reactor?'); return; }
+  state.energy[todayStr()] = { v: pendingEnergy, word: document.getElementById('energy-word').value.trim() };
+  document.getElementById('energy-word').value = '';
+  saveState(); renderVitals(); renderSheet();
+  showToast('Vitals logged · +5 XP');
+}
+function renderVitals() {
+  const t = state.energy[todayStr()];
+  setEnergy(t ? t.v : 0);
+  document.getElementById('vitals-state').textContent = t ? (t.word ? '"' + t.word + '"' : 'logged') : 'not yet logged';
+  document.getElementById('vitals-strip').innerHTML = last7().map(d => {
+    const e = state.energy[d];
+    return `<div class="vs-col">
+      <div class="vs-sym">${e ? '✦'.repeat(e.v) : '·'}</div>
+      <div class="vs-lbl">${DAYS[new Date(d+'T12:00:00').getDay()]}</div>
+    </div>`;
+  }).join('');
+  const wkStress = state.stress.filter(s => inLast7(s.date));
+  document.getElementById('stress-readout').textContent = wkStress.length
+    ? 'hull stress: ' + wkStress.length + ' reading' + (wkStress.length === 1 ? '' : 's') + ' this week — charted in the Vault'
+    : 'hull stress: no readings this week';
+}
+
+function buildDayNav() {
+  const nav = document.getElementById('day-nav');
+  const today = new Date().getDay();
+  nav.innerHTML = '';
+  DAYS.forEach((d, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'day-btn' + (i === currentDay ? ' active' : '');
+    btn.innerHTML = `<span class="dl">${d}</span><span class="dn">${i === today ? '●' : '·'}</span>`;
+    btn.onclick = () => { currentDay = i; buildDayNav(); renderSchedule(); };
+    nav.appendChild(btn);
+  });
+}
+function renderSchedule() {
+  const container = document.getElementById('schedule-blocks');
+  const blocks = SCHEDULE[currentDay] || [];
+  let html = '', lastSection = '';
+  blocks.forEach((block, i) => {
+    if (block.section !== lastSection) {
+      html += `<div class="section-label">${block.section}</div>`;
+      lastSection = block.section;
+    }
+    if (block.type === 'rest' && block.title === 'Rest & Buffer') {
+      html += `<div class="rest-night-banner"><div style="font-size:24px;margin-bottom:4px">🌙</div>
+        <strong>Rest night</strong><p>Mid-week buffer. Community work is draining — protect this.</p></div>`;
+      return;
+    }
+    const done = !!state.checked[currentDay + '-' + i];
+    html += `<div class="block-card ${done?'done':''} ${block.type==='rest'?'rest-block':''}" onclick="toggleBlock(${currentDay},${i})">
+      <div class="color-bar ${block.type}-bar"></div>
+      <div class="block-info"><div class="block-title">${block.title}</div>
+      <div class="block-time">${block.time}</div>
+      ${block.note ? `<div class="block-note">${block.note}</div>` : ''}</div>
+      <div class="check-ring"></div></div>`;
+  });
+  container.innerHTML = html || '<p class="flavor" style="padding:30px 0;text-align:center">nothing bound to this day</p>';
+  updateCounters();
+}
+function toggleBlock(day, idx) {
+  const key = day + '-' + idx;
+  state.checked[key] = !state.checked[key];
+  saveState();
+  renderSchedule(); renderSheet();
+  if (state.checked[key]) showToast('✓ Action complete · +10 XP');
+}
+function updateCounters() {
+  const today = new Date().getDay();
+  const todayBlocks = SCHEDULE[today] || [];
+  const nonRestIdx = todayBlocks.map((b,i)=>i).filter(i => todayBlocks[i].type !== 'rest');
+  const doneToday = nonRestIdx.filter(i => state.checked[today+'-'+i]).length;
+  document.getElementById('done-today-num').textContent = doneToday;
+  const totalWeek = Object.values(SCHEDULE).flat().filter(b => b.type !== 'rest').length;
+  const doneWeek = Object.keys(state.checked).filter(k => state.checked[k]).length;
+  document.getElementById('week-pct').textContent = Math.round(doneWeek / totalWeek * 100) + '%';
+  document.getElementById('wk-workouts').textContent = state.workouts.filter(w => inLast7(w.date)).length;
+  document.getElementById('wk-code').textContent = state.code.filter(c => inLast7(c.date)).length;
+  document.getElementById('wk-meditation').textContent = state.meditation.filter(m => inLast7(m.date)).length;
+}
+
+function castSpell(i) {
+  const name = SPELLS[i].name;
+  state.casts[name] = (state.casts[name] || 0) + 1;
+  saveState(); renderSpells(); renderSheet();
+  showToast('⚝ Cast · +10 XP');
+}
+function renderSpells() {
+  document.getElementById('spell-count').textContent = SPELLS.length + ' known';
+  document.getElementById('spell-list').innerHTML = SPELLS.map((sp, i) => {
+    const casts = state.casts[sp.name] || 0;
+    return `<details class="fold">
+      <summary><span class="fold-sigil">${sp.sigil}</span>
+        <span class="fold-name">${esc(sp.name)}</span>
+        <span class="fold-sub">${esc(sp.domain)}</span></summary>
+      <div class="fold-body">
+        ${sp.steps.map(s => `<div class="spell-step">${esc(s)}</div>`).join('')}
+        <div class="fold-foot">
+          <span class="cast-count">cast ${casts} time${casts === 1 ? '' : 's'}</span>
+          <button class="btn juicy mini" onclick="castSpell(${i})">Cast</button>
+        </div>
+      </div>
+    </details>`;
+  }).join('');
+}
+
+function addInk() {
+  const t = document.getElementById('ink-input').value.trim();
+  if (!t) { showToast('The page is still blank'); return; }
+  const now = new Date();
+  state.ink.unshift({
+    date: todayStr(), time: now.toTimeString().slice(0,5),
+    moon: (PHASES[state.moon] || PHASES[0]).sym, text: t
+  });
+  document.getElementById('ink-input').value = '';
+  saveState(); renderInk(); renderSheet();
+  showToast('Sealed in the ledger · +10 XP');
+}
+function delInk(i) {
+  if (!confirm('Unmake this entry?')) return;
+  state.ink.splice(i, 1);
+  saveState(); renderInk(); renderSheet();
+}
+function renderInk() {
+  document.getElementById('ink-count').textContent = state.ink.length + ' entries';
+  document.getElementById('ink-list').innerHTML = state.ink.map((e, i) =>
+    `<div class="ink-entry">
+      <div class="ink-meta"><span>${e.moon} ${e.date} · ${e.time}</span>
+      <button class="del" onclick="delInk(${i})">unmake</button></div>
+      <div class="ink-text">${esc(e.text)}</div>
+    </div>`).join('') || '<p class="flavor">nothing spilled yet — the ledger waits</p>';
+}
+
+function setRating(v) {
+  pendingRating = v;
+  document.querySelectorAll('#skull-picker .skull').forEach(s =>
+    s.classList.toggle('on', Number(s.dataset.v) <= v));
+  document.getElementById('skull-hint').textContent = v ? v + ' / 5' : 'rate it';
+}
+document.getElementById('skull-picker').addEventListener('click', e => {
+  const b = e.target.closest('.skull'); if (b) setRating(Number(b.dataset.v));
+});
+function addReview() {
+  const title = document.getElementById('rev-title').value.trim();
+  if (!title) { showToast('Give the film a title'); return; }
+  if (!pendingRating) { showToast('Rate it in skulls first'); return; }
+  state.reviews.unshift({ title, rating: pendingRating, note: document.getElementById('rev-note').value.trim(), date: todayStr() });
+  document.getElementById('rev-title').value = '';
+  document.getElementById('rev-note').value = '';
+  setRating(0);
+  saveState(); renderReviews(); renderSheet();
+  showToast('Filed in The Fear Study · +20 XP');
+}
+function delReview(i) {
+  if (!confirm('Remove "' + state.reviews[i].title + '"?')) return;
+  state.reviews.splice(i, 1);
+  saveState(); renderReviews(); renderSheet();
+}
+function renderReviews() {
+  document.getElementById('rev-count').textContent = state.reviews.length + ' studied';
+  document.getElementById('review-list').innerHTML = state.reviews.map((r, i) =>
+    `<div class="review-item">
+      <div class="review-top"><span class="review-title">${esc(r.title)}</span>
+      <span class="review-skulls">${'💀'.repeat(r.rating)}<span style="filter:grayscale(1) opacity(0.3)">${'💀'.repeat(5-r.rating)}</span></span></div>
+      <div class="review-meta">${r.date} · <button class="del" onclick="delReview(${i})">remove</button></div>
+      ${r.note ? `<div class="review-note">${esc(r.note)}</div>` : ''}
+    </div>`).join('') || '<p class="flavor">nothing studied yet — log your first viewing above</p>';
+}
+
+function addBook() {
+  const title = document.getElementById('book-title').value.trim();
+  if (!title) { showToast('Every tome needs a name'); return; }
+  state.books.unshift({ title, pages: 0, vibes: [], thoughts: [] });
+  document.getElementById('book-title').value = '';
+  saveState(); renderBooks(); renderSheet();
+  showToast('Shelved ✦');
+}
+function delBook(bi) {
+  if (!confirm('Unshelve "' + state.books[bi].title + '"? Its pages and thoughts go with it.')) return;
+  state.books.splice(bi, 1);
+  saveState(); renderBooks(); renderSheet();
+}
+function addPages(bi) {
+  const input = document.getElementById('pg-in-' + bi);
+  const n = parseInt(input.value) || 0;
+  if (n <= 0) return;
+  state.books[bi].pages += n;
+  input.value = '';
+  saveState(); renderBooks(); renderSheet();
+  showToast('+' + n + ' pages turned');
+}
+function toggleVibe(bi, vi) {
+  const v = VIBES[vi];
+  const arr = state.books[bi].vibes;
+  const at = arr.indexOf(v);
+  if (at >= 0) arr.splice(at, 1); else arr.push(v);
+  saveState(); renderBooks();
+}
+function addThought(bi) {
+  const input = document.getElementById('th-in-' + bi);
+  const t = input.value.trim();
+  if (!t) return;
+  state.books[bi].thoughts.unshift({ date: todayStr(), text: t });
+  input.value = '';
+  saveState(); renderBooks();
+  showToast('Thought pressed between the pages');
+}
+function delThought(bi, ti) {
+  state.books[bi].thoughts.splice(ti, 1);
+  saveState(); renderBooks();
+}
+function renderBooks() {
+  document.getElementById('book-count').textContent = state.books.length + ' shelved';
+  document.getElementById('book-list').innerHTML = state.books.map((b, bi) =>
+    `<details class="fold">
+      <summary><span class="fold-sigil">📖</span>
+        <span class="fold-name">${esc(b.title)}</span>
+        <span class="fold-sub">${b.pages} pages<br><span class="vibe-tags">${b.vibes.map(esc).join(' · ')}</span></span></summary>
+      <div class="fold-body">
+        <div class="form-row">
+          <input class="field" id="pg-in-${bi}" type="number" inputmode="numeric" placeholder="Pages turned" min="1" style="max-width:130px">
+          <button class="btn mini" onclick="addPages(${bi})">Turn them</button>
+        </div>
+        <div class="vibes">${VIBES.map((v, vi) =>
+          `<button class="vibe ${b.vibes.includes(v) ? 'on' : ''}" onclick="toggleVibe(${bi},${vi})">${esc(v)}</button>`).join('')}
+        </div>
+        <div class="form-row">
+          <input class="field" id="th-in-${bi}" type="text" placeholder="A thought, pressed between the pages">
+          <button class="btn mini" onclick="addThought(${bi})">Press it</button>
+        </div>
+        ${b.thoughts.map((t, ti) =>
+          `<div class="ink-entry"><div class="ink-meta"><span>${t.date}</span>
+           <button class="del" onclick="delThought(${bi},${ti})">remove</button></div>
+           <div class="ink-text">${esc(t.text)}</div></div>`).join('')}
+        <div class="fold-foot"><span></span><button class="del" onclick="delBook(${bi})">unshelve tome</button></div>
+      </div>
+    </details>`).join('') || '<p class="flavor">the shelf is empty — shelve your first tome above</p>';
+}
+
+function setArtMode(m) {
+  artMode = m;
+  document.getElementById('mode-create').className = 'mode-btn' + (m === 'create' ? ' on-create' : '');
+  document.getElementById('mode-destroy').className = 'mode-btn' + (m === 'destroy' ? ' on-destroy' : '');
+}
+function addArt() {
+  const min = parseInt(document.getElementById('art-min').value) || 0;
+  if (min <= 0) { showToast('How many minutes?'); return; }
+  state.art.unshift({ mode: artMode, what: document.getElementById('art-what').value.trim() || (artMode === 'destroy' ? 'Collage session' : 'Art session'), min, date: todayStr() });
+  document.getElementById('art-what').value = '';
+  document.getElementById('art-min').value = '';
+  saveState(); renderVault(); renderSheet();
+  showToast(artMode === 'destroy' ? '⌇ Sacred violence logged · madness stirs · +15 XP' : '✦ Creation logged · +15 XP');
+}
+function delArt(i) {
+  state.art.splice(i, 1);
+  saveState(); renderVault(); renderSheet();
+}
+function addMeditation() {
+  const min = parseInt(document.getElementById('med-min').value) || 0;
+  if (min <= 0) { showToast('How many minutes?'); return; }
+  state.meditation.unshift({ min, note: document.getElementById('med-note').value.trim(), date: todayStr() });
+  document.getElementById('med-min').value = '';
+  document.getElementById('med-note').value = '';
+  saveState(); renderVault(); renderSheet(); updateCounters();
+  showToast('⊚ Stillness logged · +10 XP');
+}
+function delMeditation(i) {
+  state.meditation.splice(i, 1);
+  saveState(); renderVault(); renderSheet(); updateCounters();
+}
+function addWords() {
+  const input = document.getElementById('novel-input');
+  const n = parseInt(input.value) || 0;
+  if (n <= 0) return;
+  state.novel += n;
+  const t = todayStr();
+  const existing = state.words.find(w => w.date === t);
+  if (existing) existing.n += n; else state.words.push({date: t, n});
+  input.value = '';
+  saveState(); renderVault(); renderSheet();
+  showToast('+' + n + ' words · the ink remembers');
+}
+function addWorkout() {
+  const min = parseInt(document.getElementById('wo-min').value) || 0;
+  if (min <= 0) { showToast('How many minutes?'); return; }
+  state.workouts.unshift({ type: document.getElementById('wo-type').value, min, date: todayStr() });
+  document.getElementById('wo-min').value = '';
+  saveState(); renderVault(); renderSheet(); updateCounters();
+  showToast('Flesh maintained · +15 XP');
+}
+function delWorkout(i) {
+  state.workouts.splice(i, 1);
+  saveState(); renderVault(); renderSheet(); updateCounters();
+}
+function addCode() {
+  const min = parseInt(document.getElementById('code-min').value) || 0;
+  if (min <= 0) { showToast('How many minutes?'); return; }
+  state.code.unshift({ what: document.getElementById('code-what').value.trim() || 'Coding session', min, date: todayStr() });
+  document.getElementById('code-what').value = '';
+  document.getElementById('code-min').value = '';
+  saveState(); renderVault(); renderSheet(); updateCounters();
+  showToast('Signal logged · +15 XP');
+}
+function delCode(i) {
+  state.code.splice(i, 1);
+  saveState(); renderVault(); renderSheet(); updateCounters();
+}
+function setImpact(v) {
+  pendingImpact = v;
+  document.querySelectorAll('#pd-impact-picker .diamond').forEach(s =>
+    s.classList.toggle('on', Number(s.dataset.v) <= v));
+  document.getElementById('pd-impact-hint').textContent = v ? v + ' / 5' : 'impact';
+}
+document.getElementById('pd-impact-picker').addEventListener('click', e => {
+  const b = e.target.closest('.diamond'); if (b) setImpact(Number(b.dataset.v));
+});
+function addProdev() {
+  const what = document.getElementById('pd-what').value.trim();
+  if (!what) { showToast('What happened? Future-you needs the details'); return; }
+  const domain = document.getElementById('pd-domain').value;
+  state.prodev.unshift({ domain, what, impact: pendingImpact || 1, date: todayStr() });
+  document.getElementById('pd-what').value = '';
+  setImpact(0);
+  saveState(); renderVault(); renderSheet();
+  showToast('△ Filed for the Case · +' + ((pendingImpact||1)*8) + ' XP');
+}
+function delProdev(i) {
+  state.prodev.splice(i, 1);
+  saveState(); renderVault(); renderSheet();
+}
+function setStress(v) {
+  pendingStress = v;
+  document.querySelectorAll('#stress-picker .diamond').forEach(s =>
+    s.classList.toggle('on', Number(s.dataset.v) <= v));
+  document.getElementById('stress-hint').textContent = v ? v + ' / 5' : 'how heavy?';
+}
+document.getElementById('stress-picker').addEventListener('click', e => {
+  const b = e.target.closest('.diamond'); if (b) setStress(Number(b.dataset.v));
+});
+function addStress() {
+  const what = document.getElementById('stress-what').value.trim();
+  if (!what) { showToast('Name the strain first'); return; }
+  if (!pendingStress) { showToast('How heavy? Tap the diamonds'); return; }
+  state.stress.unshift({ what, level: pendingStress, date: todayStr() });
+  document.getElementById('stress-what').value = '';
+  setStress(0);
+  saveState(); renderVault(); renderVitals(); renderSheet();
+  showToast('▽ Charted · +5 XP');
+}
+function delStress(i) {
+  state.stress.splice(i, 1);
+  saveState(); renderVault(); renderVitals(); renderSheet();
+}
+function addCounts() {
+  const s = parseInt(document.getElementById('story-input').value) || 0;
+  const t = parseInt(document.getElementById('tarot-input').value) || 0;
+  if (s > 0) state.story += s;
+  if (t > 0) state.tarot += t;
+  document.getElementById('story-input').value = '';
+  document.getElementById('tarot-input').value = '';
+  if (s > 0 || t > 0) { saveState(); renderVault(); renderSheet(); showToast('Progress recorded ✦'); }
+}
+
+function renderVault() {
+  const days = last7();
+  const byDay = days.map(d => (state.words.find(w => w.date === d) || {n:0}).n);
+  const max = Math.max(100, ...byDay);
+  document.getElementById('words-chart').innerHTML = days.map((d, i) =>
+    `<div class="chart-col">
+      ${byDay[i] ? `<span class="chart-val">${byDay[i]}</span>` : ''}
+      <div class="chart-bar" style="height:${Math.round(byDay[i]/max*70)}px"></div>
+      <span class="chart-lbl">${DAYS[new Date(d+'T12:00:00').getDay()]}</span>
+    </div>`).join('');
+
+  const logItem = (title, meta, del) =>
+    `<div class="review-item"><div class="review-top">
+      <span class="review-title">${title}</span>
+      <button class="del" onclick="${del}">remove</button></div>
+      <div class="review-meta">${meta}</div></div>`;
+
+  document.getElementById('art-count').textContent = state.art.length + ' sessions';
+  document.getElementById('art-list').innerHTML =
+    state.art.slice(0, 6).map((a, i) => logItem(
+      (a.mode === 'destroy' ? '⌇ ' : '✦ ') + esc(a.what) + ' · ' + a.min + ' min', a.date, `delArt(${i})`)).join('') ||
+    '<p class="flavor" style="margin-top:6px">the atelier is quiet — nothing made or unmade yet</p>';
+
+  document.getElementById('meditation-count').textContent = state.meditation.length + ' sits';
+  document.getElementById('meditation-list').innerHTML =
+    state.meditation.slice(0, 6).map((m, i) => logItem(
+      m.min + ' min' + (m.note ? ' · ' + esc(m.note) : ''), m.date, `delMeditation(${i})`)).join('') ||
+    '<p class="flavor" style="margin-top:6px">the reactor has not sat still yet</p>';
+
+  document.getElementById('workout-list').innerHTML =
+    state.workouts.slice(0, 6).map((w, i) => logItem(esc(w.type) + ' · ' + w.min + ' min', w.date, `delWorkout(${i})`)).join('') ||
+    '<p class="flavor" style="margin-top:6px">the body is new — log its first outing</p>';
+
+  document.getElementById('code-list').innerHTML =
+    state.code.slice(0, 6).map((c, i) => logItem(esc(c.what) + ' · ' + c.min + ' min', c.date, `delCode(${i})`)).join('') ||
+    '<p class="flavor" style="margin-top:6px">no transmissions yet — log your first build</p>';
+
+  document.getElementById('pd-count').textContent = state.prodev.length + ' filed';
+  document.getElementById('pd-list').innerHTML =
+    state.prodev.slice(0, 10).map((p, i) =>
+      `<div class="review-item"><div class="review-top">
+        <span class="review-title">${esc(p.what)}</span>
+        <span style="font-family:var(--font-flavor);font-size:10px;color:var(--code)">${'◆'.repeat(p.impact||1)}</span></div>
+        <div class="review-meta">${esc(p.domain || p.kind || 'General')} · ${p.date} · <button class="del" onclick="delProdev(${i})">remove</button></div>
+      </div>`).join('') ||
+    '<p class="flavor" style="margin-top:6px">no evidence filed yet — small wins count, file them</p>';
+
+  const wkStress = state.stress.filter(s => inLast7(s.date)).length;
+  document.getElementById('stress-count').textContent = wkStress + ' this week';
+  document.getElementById('stress-list').innerHTML =
+    state.stress.slice(0, 8).map((s, i) => logItem(esc(s.what) + ' · ' + '◆'.repeat(s.level), s.date, `delStress(${i})`)).join('') ||
+    '<p class="flavor" style="margin-top:6px">no readings charted</p>';
+
+  const goals = [
+    {label:'Novel', val: state.novel.toLocaleString() + ' words', pct: Math.min(100, Math.round(state.novel/GOALS.novelWords*100)), cls:'novel-fill', goal: Math.round(state.novel/GOALS.novelWords*100) + '% of ' + (GOALS.novelWords/1000) + 'k'},
+    {label:'Short stories', val: state.story + ' drafted', pct: Math.min(100, Math.round(state.story/GOALS.storiesYear*100)), cls:'story-fill', goal: state.story + ' of ' + GOALS.storiesYear + ' this year'},
+    {label:'Tarot deck', val: state.tarot + ' / ' + GOALS.tarotDeck + ' cards', pct: Math.min(100, Math.round(state.tarot/GOALS.tarotDeck*100)), cls:'tarot-fill', goal: Math.round(state.tarot/GOALS.tarotDeck*100) + '% complete'}
+  ];
+  document.getElementById('goal-cards').innerHTML = goals.map(g =>
+    `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+      <div><div class="prog-label">${g.label}</div><div class="prog-value">${g.val}</div></div>
+      <div class="prog-goal">${g.goal}</div></div>
+      <div class="prog-bar-wrap"><div class="prog-bar-fill ${g.cls}" style="width:${g.pct}%"></div></div>
+    </div>`).join('');
+}
+
+function exportData() { prompt('Copy this text and keep it safe:', JSON.stringify(state)); }
+function importData() {
+  const s = prompt('Paste your backup text:');
+  if (!s) return;
+  try { state = Object.assign(state, JSON.parse(s)); saveState(); renderAll(); showToast('Backup restored ✦'); }
+  catch(e) { showToast('That did not look like a backup'); }
+}
+function resetConfirm() {
+  if (confirm('Reset ALL progress? This cannot be undone.')) {
+    state = { novel:0, story:0, tarot:0, checked:{}, reviews:[], workouts:[], code:[], art:[], meditation:[], words:[], ink:[], books:[], prodev:[], stress:[], taskLog:[], energy:{}, casts:{}, moon:0, missionStart: todayStr(), weekStart: weekStartStr(), quote: DEFAULT_QUOTE };
+    saveState(); renderAll();
+  }
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+(function stars() {
+  const sf = document.getElementById('starfield');
+  const cols = ['#985DC7','#D431A1','#5F278B','#392989','#EDE6FA','#4FD1E8','#58FF33'];
+  for (let i = 0; i < 45; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 1.8 + 0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};--d:${3+Math.random()*5}s;--dl:${Math.random()*6}s;--o:${0.12+Math.random()*0.4}`;
+    sf.appendChild(s);
+  }
+})();
+
+function populateDomains() {
+  document.getElementById('pd-domain').innerHTML = DOMAINS.map(d => `<option>${esc(d)}</option>`).join('');
+}
+
+function renderAll() {
+  renderHeader(); renderQuote(); buildDayNav(); renderSchedule(); renderSheet();
+  renderVitals(); renderSpells(); renderInk(); renderReviews(); renderBooks(); renderVault(); updateCounters();
+}
+
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+
+loadState();
+setArtMode('create');
+populateDomains();
+renderAll();
+</script>
+</body>
+</html>
